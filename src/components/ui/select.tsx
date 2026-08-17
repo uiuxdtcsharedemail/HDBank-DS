@@ -36,13 +36,13 @@ import { Radio } from "@/components/ui/radio";
  * never invent an unread value: `disabled` / `error` / the empty-value
  * "placeholder" look below are this port's own additions for a Select to be
  * usable as a real form control, styled from this DS's general disabled/error
- * conventions (same tokens Input uses: neutral-4 dim text, red-6 error border) —
+ * conventions (same tokens Input uses: neutral-400 dim text, semantic-red-600 error border) —
  * NOT traced Figma states. Flagged here and in the port report.
  *
  * The trigger's real anatomy, read off node 7233:32671 ("Has 2-Options?=no"):
  *   - Card: rounded-16, fill bound to style "Base/White" — a REMOTE (foreign,
  *     non-DS) style that resolves to plain white; mapped to this DS's own
- *     `brand-white` rather than adding a token for a foreign ref. Flagged.
+ *     `brand-solid-white` rather than adding a token for a foreign ref. Flagged.
  *   - effectStyle "Shadow 1" (local, not remote) → `shadow-1`.
  *   - Auto-layout padding reads as top:10/right:0/bottom:0/left:0 with a fixed
  *     60px height and top-aligned content — i.e. the missing 10px at the
@@ -50,14 +50,14 @@ import { Radio } from "@/components/ui/radio";
  *     symmetric `py-10` (10 top *and* bottom), which lands in the same place.
  *   - Content row padding 0/16/0/16 → `px-16` on the inner row.
  *   - Title text: fillStyle Neutral/6, 12px, no bound text style → `text-caption1
- *     text-neutral-6` (12px is exactly caption1's size).
+ *     text-neutral-600` (12px is exactly caption1's size).
  *   - Amount/value text: textStyle "Subheadline/Body/Semibold", fillStyle
- *     Brand/Solid/Black → `text-subheadline font-semibold text-brand-black`.
+ *     Brand/Solid/Black → `text-subheadline font-semibold text-brand-solid-black`.
  *   - Trailing "Icon" frame: 32×32, padding 4, cornerRadius 100 (pill), fill
  *     Neutral/2, containing the "expand_more" (chevron-down) vector at
  *     Neutral/6, strokeWeight ~1.71 — a circular chevron badge, NOT a bare
  *     chevron like Input's suffix. Ported faithfully as a size-32 rounded-full
- *     bg-neutral-2 badge. The 180° rotate-on-open is this port's own addition
+ *     bg-neutral-200 badge. The 180° rotate-on-open is this port's own addition
  *     (Figma only shows the closed glyph) — the same convention Accordion uses.
  *   - Leading icon slot: 40×40 (".Icon / Bank+Wallet / Logo" in the source
  *     instance) → generic `icon` ReactNode slot, same pattern as Input's
@@ -125,7 +125,7 @@ export interface SelectProps
   /** Not a traced Figma state — this DS's general disabled convention. */
   disabled?: boolean;
   /** Not a traced Figma state — this DS's general error convention (Input's
-   *  red-6 border/text). */
+   *  semantic-red-600 border/text). */
   error?: boolean;
   errorText?: ReactNode;
   helperText?: ReactNode;
@@ -295,9 +295,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           "relative flex w-full items-center gap-8 rounded-16 py-10 pl-16 pr-16 text-left",
           "transition-colors outline-none",
           disabled
-            ? "bg-neutral-2 shadow-none cursor-not-allowed"
-            : "bg-brand-white shadow-1",
-          error && "border border-red-6",
+            ? "bg-neutral-200 shadow-none cursor-not-allowed"
+            : "bg-brand-solid-white shadow-1",
+          error && "border border-semantic-red-600",
           className,
         )}
         {...props}
@@ -313,7 +313,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             <span
               className={cn(
                 "text-caption1",
-                disabled ? "text-neutral-4" : "text-neutral-6",
+                disabled ? "text-neutral-400" : "text-neutral-600",
               )}
             >
               {label}
@@ -323,8 +323,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             className={cn(
               "truncate text-subheadline",
               selected
-                ? cn("font-semibold", disabled ? "text-neutral-4" : "text-brand-black")
-                : cn("font-regular", disabled ? "text-neutral-4" : "text-neutral-5"),
+                ? cn("font-semibold", disabled ? "text-neutral-400" : "text-brand-solid-black")
+                : cn("font-regular", disabled ? "text-neutral-400" : "text-neutral-500"),
             )}
           >
             {selected ? selected.label : placeholder}
@@ -336,12 +336,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             aria-hidden
             className={cn(
               "flex size-32 shrink-0 items-center justify-center rounded-full transition-transform",
-              disabled ? "bg-neutral-3" : "bg-neutral-2",
+              disabled ? "bg-neutral-300" : "bg-neutral-200",
               open && "rotate-180",
             )}
           >
             <ChevronDownIcon
-              className={cn("size-24", disabled ? "text-neutral-4" : "text-neutral-6")}
+              className={cn("size-24", disabled ? "text-neutral-400" : "text-neutral-600")}
             />
           </span>
         )}
@@ -352,7 +352,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           id={hintId}
           className={cn(
             "flex items-center gap-8 text-caption1",
-            error ? "text-red-6" : "text-neutral-6",
+            error ? "text-semantic-red-600" : "text-neutral-600",
           )}
         >
           {error && <ErrorIcon className="size-16 shrink-0" />}

@@ -76,7 +76,7 @@ import { cn } from "@/lib/cn";
  * viewBox 0 0 4 6, fill read as raw #212529 (no Style link) — nearest DS
  * token is Neutral/9 (#1F2A37), but the read value is off by ~15/255 per
  * channel, closer to a stray Bootstrap default-text grey than an intentional
- * off-ramp pick. Flagged, mapped to `text-neutral-9` via `currentColor`. */
+ * off-ramp pick. Flagged, mapped to `text-neutral-900` via `currentColor`. */
 function ChevronIcon({
   direction,
   className,
@@ -195,7 +195,7 @@ type ItemState = "normal" | "active" | "disabled";
 /** Figma `.pagination-item`. Text-only in `normal`/`disabled`; `active` wraps
  * the number in a rounded-4 chip. Chip fill in Figma is raw #BE1128 (no Style
  * link) — the same foreign red seen on Progress tracker and Slider, not the DS
- * ramp. Normalised to `brand-red` (red-6), the active accent every other
+ * ramp. Normalised to `brand-solid-red` (semantic-red-600), the active accent every other
  * component uses, rather than freezing the nearest foreign hex. Figma to fix. */
 function PaginationItem({
   page,
@@ -218,12 +218,12 @@ function PaginationItem({
       onClick={onClick}
       className={cn(
         "flex h-32 shrink-0 items-center justify-center px-8",
-        "text-caption1 text-neutral-9",
-        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-5",
+        "text-caption1 text-neutral-900",
+        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-500",
       )}
     >
       {active ? (
-        <span className="flex h-20 min-w-20 items-center justify-center rounded-4 bg-red-6 px-6 text-brand-white">
+        <span className="flex h-20 min-w-20 items-center justify-center rounded-4 bg-semantic-red-600 px-6 text-brand-solid-white">
           {page}
         </span>
       ) : (
@@ -241,7 +241,7 @@ function PaginationEllipsis() {
   return (
     <span
       aria-hidden
-      className="flex h-32 shrink-0 items-center justify-center px-9 text-neutral-9"
+      className="flex h-32 shrink-0 items-center justify-center px-9 text-neutral-900"
     >
       <EllipsisIcon />
     </span>
@@ -271,8 +271,8 @@ function PaginationArrow({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex h-32 w-32 shrink-0 items-center justify-center text-neutral-9",
-        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-5",
+        "flex h-32 w-32 shrink-0 items-center justify-center text-neutral-900",
+        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-500",
       )}
     >
       <ChevronIcon direction={direction} />
@@ -293,7 +293,7 @@ function PillRow({
   return (
     <div
       className={cn(
-        "flex h-32 items-center overflow-hidden rounded-8 border-2 border-neutral-2 bg-brand-white",
+        "flex h-32 items-center overflow-hidden rounded-8 border-2 border-neutral-200 bg-brand-solid-white",
         className,
       )}
     >
@@ -378,8 +378,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               value={pageSize}
               onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
               className={cn(
-                "h-32 appearance-none rounded-4 border border-neutral-4 bg-brand-white",
-                "py-5 pr-32 pl-8 text-caption1 text-neutral-5 outline-none",
+                "h-32 appearance-none rounded-4 border border-neutral-400 bg-brand-solid-white",
+                "py-5 pr-32 pl-8 text-caption1 text-neutral-500 outline-none",
               )}
             >
               {pageSizeOptions.map((size) => (
@@ -388,7 +388,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 </option>
               ))}
             </select>
-            <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-8 -translate-y-1/2 text-neutral-9" />
+            <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-8 -translate-y-1/2 text-neutral-900" />
           </div>
 
           <PillRow>
@@ -407,7 +407,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             {/* Figma: the "current/total" readout reuses `.pagination-item`
              * (State=normal) but is not itself a page-jump control here, so it
              * is rendered as static text rather than a button. */}
-            <span className="flex h-32 shrink-0 items-center justify-center px-8 text-caption1 text-neutral-9">
+            <span className="flex h-32 shrink-0 items-center justify-center px-8 text-caption1 text-neutral-900">
               {page}/{totalPages}
             </span>
             <PaginationArrow
@@ -440,7 +440,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         {...props}
       >
         {totalResults !== undefined && (
-          <span className="text-caption1 text-brand-black">
+          <span className="text-caption1 text-brand-solid-black">
             Tổng {totalResults} kết quả
           </span>
         )}

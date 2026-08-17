@@ -46,12 +46,6 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: "2 bold × 5 type — colour-semantic label",
   },
   {
-    slug: "banner",
-    name: "Banner",
-    figmaNode: "2139:220757",
-    notes: "default (tinted + close) × promo (gradient)",
-  },
-  {
     slug: "bottom-sheet",
     name: "Bottom-sheet",
     figmaNode: "4:192643",
@@ -68,12 +62,6 @@ export const COMPONENTS: ComponentEntry[] = [
     name: "Callout",
     figmaNode: "10299:377227",
     notes: "4 meaning × tinted/white × optional action",
-  },
-  {
-    slug: "card",
-    name: "Card",
-    figmaNode: "2855:220948",
-    notes: "HDBank bank-card visual — vertical/horizontal × blocked",
   },
   {
     slug: "checkbox",
@@ -112,12 +100,6 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: "text + phone × 9 state — floating label",
   },
   {
-    slug: "keyboard",
-    name: "Keyboard",
-    figmaNode: "1630:419002",
-    notes: "on-screen keyboard mockup — numeric + qwerty",
-  },
-  {
     slug: "list-item",
     name: "List Item",
     figmaNode: "7:192663",
@@ -140,12 +122,6 @@ export const COMPONENTS: ComponentEntry[] = [
     name: "OTP & PIN Input",
     figmaNode: "7256:120631",
     notes: "OTP + PIN (mask) × large/small × 5 state — auto-advance, paste",
-  },
-  {
-    slug: "ott",
-    name: "OTT",
-    figmaNode: "4229:13190",
-    notes: "mocked push notification (thông báo OTT) — no variants",
   },
   {
     slug: "pagination",
@@ -203,7 +179,7 @@ export const COMPONENTS: ComponentEntry[] = [
   },
   {
     slug: "section-header",
-    name: "Section Header",
+    name: "Section header",
     figmaNode: "14919:619",
     notes: "4 size × default/inverted — optional subtitle/action",
   },
@@ -218,11 +194,6 @@ export const COMPONENTS: ComponentEntry[] = [
     name: "Slider",
     figmaNode: "2678:220840",
     notes: "single + range (2 thumb), optional value + min/max",
-  },
-  {
-    slug: "surface",
-    name: "Surface",
-    notes: "generic container — not in Figma, DS tokens only",
   },
   {
     slug: "switch",

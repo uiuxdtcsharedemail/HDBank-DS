@@ -27,12 +27,12 @@ import { cn } from "@/lib/cn";
  * for this file: raw hex pasted in from a foreign kit rather than this DS's
  * styles. Colours below are mapped to the NEAREST real DS token (close, not
  * pixel-exact):
- *   fill   #F2F2F4 (default) → neutral-2 (#F3F4F6)
- *   fill   #FFFFFF (new)     → brand-white (exact)
- *   border #E5E5E5 (both)    → neutral-3 (#E5E7EB)
- *   text   #333333 (both)    → brand-black (EXACT — the one value that is
+ *   fill   #F2F2F4 (default) → neutral-200 (#F3F4F6)
+ *   fill   #FFFFFF (new)     → brand-solid-white (exact)
+ *   border #E5E5E5 (both)    → neutral-300 (#E5E7EB)
+ *   text   #333333 (both)    → brand-solid-black (EXACT — the one value that is
  *                              already a real DS colour)
- *   icon   #999999 (both)    → neutral-5 (#9DA4AE, nearest ramp step)
+ *   icon   #999999 (both)    → neutral-500 (#9DA4AE, nearest ramp step)
  * Font size 14 / Regular maps cleanly onto `text-subheadline font-regular`
  * (14px is an exact match; only the family/weight pairing was contaminated).
  */
@@ -40,8 +40,8 @@ import { cn } from "@/lib/cn";
 export type TagVariant = "default" | "new";
 
 const SURFACE: Record<TagVariant, string> = {
-  default: "bg-neutral-2 border-neutral-3 text-brand-black",
-  new: "bg-brand-white border-neutral-3 text-brand-black",
+  default: "bg-neutral-200 border-neutral-300 text-brand-solid-black",
+  new: "bg-brand-solid-white border-neutral-300 text-brand-solid-black",
 };
 
 export interface TagProps extends Omit<HTMLAttributes<HTMLElement>, "onClick"> {
@@ -92,7 +92,7 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
   const content = (
     <>
       {icon && (
-        <span aria-hidden className="shrink-0 leading-none text-neutral-5">
+        <span aria-hidden className="shrink-0 leading-none text-neutral-500">
           {icon}
         </span>
       )}
@@ -122,7 +122,7 @@ export const Tag = forwardRef<HTMLElement, TagProps>(function Tag(
           type="button"
           onClick={onRemove}
           aria-label={removeLabel}
-          className="-mr-4 flex size-16 shrink-0 items-center justify-center rounded-full text-neutral-5 outline-none"
+          className="-mr-4 flex size-16 shrink-0 items-center justify-center rounded-full text-neutral-500 outline-none"
         >
           {removeIcon}
         </button>

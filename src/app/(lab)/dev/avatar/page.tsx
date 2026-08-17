@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Avatar, type AvatarSize, type ZodiacAnimal } from "@/components/ui/avatar";
 
 const SIZES: AvatarSize[] = ["large", "medium", "normal", "small", "xsmall"];
@@ -32,17 +31,15 @@ const SOLID_BLOCK =
   );
 
 export default function AvatarDevPage() {
-  const [broken, setBroken] = useState(false);
-
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Avatar — variant × size</h1>
+      <h1 className="text-title2 font-semibold">Avatar</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Placeholder (Figma Type=Empty) — no fill, no border, person icon
         </h2>
-        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <Avatar key={size} size={size} variant="placeholder" aria-label="No avatar set" />
           ))}
@@ -50,39 +47,25 @@ export default function AvatarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Photo (Figma Type=User) — circular image, graceful fallback on error
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           No external image requests in this preview — a solid-colour SVG data
-          URI stands in for a photo. The rightmost avatar has a deliberately
-          broken `src` to demonstrate the fallback to initials.
+          URI stands in for a photo.
         </p>
-        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <Avatar key={size} size={size} src={SOLID_BLOCK} alt="Nguyễn Văn A" />
           ))}
-          <Avatar
-            size="large"
-            src={broken ? "https://broken.invalid/no-such-image.png" : SOLID_BLOCK}
-            initials="NA"
-            alt="Nguyễn Văn A"
-          />
-          <button
-            type="button"
-            onClick={() => setBroken((v) => !v)}
-            className="text-caption1 text-brand-red underline"
-          >
-            {broken ? "fix src" : "break src →"}
-          </button>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Initials (not a Figma Type — added for the src fallback chain)
         </h2>
-        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <Avatar key={size} size={size} variant="initials" initials="ĐH" />
           ))}
@@ -90,10 +73,10 @@ export default function AvatarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Bank (Figma Type=Bank) — Neutral/3 border, swappable logo slot
         </h2>
-        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <Avatar key={size} size={size} variant="bank" aria-label="HDBank" />
           ))}
@@ -101,15 +84,15 @@ export default function AvatarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Zodiac (Figma Type=Zodiac) — Orange/1 fill + white ring, 12 animals
         </h2>
-        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <Avatar key={size} size={size} variant="zodiac" aria-label="Zodiac: mouse" />
           ))}
         </div>
-        <div className="flex flex-wrap items-end gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-16 rounded-12 bg-neutral-100 p-16">
           {ZODIACS.map((z) => (
             <Avatar key={z} size="normal" variant="zodiac" zodiac={z} aria-label={`Zodiac: ${z}`} />
           ))}

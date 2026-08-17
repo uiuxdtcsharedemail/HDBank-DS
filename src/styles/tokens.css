@@ -9,14 +9,14 @@
 
 /* `static` is load-bearing: by default Tailwind tree-shakes theme variables and
  * only emits the ones some utility class actually references, so an unused token
- * like --color-purple-6 would simply not exist at runtime. A design system must
+ * like --color-semantic-purple-600 would simply not exist at runtime. A design system must
  * publish its whole vocabulary — inline styles, prototypes and third-party code
  * all read these vars — so every token is emitted whether or not a class uses it. */
 @theme static {
   /* ---- Color ------------------------------------------------------------
    * Figma: Brand/Solid/*, Neutral/*, Semantic/<hue>/1..10
    * Scale runs 1 (lightest) → 10 (darkest). Brand hues are the /6 step of
-   * their matching semantic ramp: brand-red === red-6, etc.
+   * their matching semantic ramp: brand-solid-red === semantic-red-600, etc.
    */
   --color-*: initial;
 
@@ -28,89 +28,106 @@
    * arbitrary value. Other variants do NOT share it — they swap background colour
    * outright — so do not reach for this as a generic "pressed" treatment. */
   --color-press-overlay: rgb(0 0 0 / 0.15);
+  --color-overlay-tooltip: rgb(0 0 0 / 0.75);
 
-  --color-brand-red: #da2128;
-  --color-brand-orange: #faa61a;
-  --color-brand-yellow: #ffdd00;
-  --color-brand-black: #333333; /* note: not pure black */
-  --color-brand-white: #ffffff;
+  --color-brand-solid-red: #da2128;
+  --color-brand-solid-orange: #faa61a;
+  --color-brand-solid-yellow: #ffdd00;
+  --color-brand-solid-black: #333333; /* note: not pure black */
+  --color-brand-solid-white: #ffffff;
 
-  --color-neutral-1: #f9fafb;
-  --color-neutral-2: #f3f4f6;
-  --color-neutral-3: #e5e7eb;
-  --color-neutral-4: #d2d6db;
-  --color-neutral-5: #9da4ae;
-  --color-neutral-6: #6c737f;
-  --color-neutral-7: #4d5761;
-  --color-neutral-8: #384250;
-  --color-neutral-9: #1f2a37;
-  --color-neutral-10: #111927;
+  --background-image-brand-gradient-horizontal: linear-gradient(
+    to right,
+    #da2128 0%,
+    #da2128 50%,
+    #f9a61c 75%,
+    #f9c016 85%,
+    #ffdd00 100%
+  );
+  --background-image-brand-gradient-vertical: linear-gradient(
+    to bottom,
+    #ea1d25 50%,
+    #f99d1c 75%,
+    #fcb914 85%,
+    #facb0d 100%
+  );
 
-  --color-red-1: #fbe9ea;
-  --color-red-2: #f4babc;
-  --color-red-3: #ee999c;
-  --color-red-4: #e66b6f;
-  --color-red-5: #e14e53;
-  --color-red-6: #da2128;
-  --color-red-7: #c61f24;
-  --color-red-8: #9b181c;
-  --color-red-9: #781316;
-  --color-red-10: #5c0e11;
+  --color-neutral-100: #f9fafb;
+  --color-neutral-200: #f3f4f6;
+  --color-neutral-300: #e5e7eb;
+  --color-neutral-400: #d2d6db;
+  --color-neutral-500: #9da4ae;
+  --color-neutral-600: #6c737f;
+  --color-neutral-700: #4d5761;
+  --color-neutral-800: #384250;
+  --color-neutral-900: #1f2a37;
+  --color-neutral-1000: #111927;
 
-  --color-orange-1: #fff6e5;
-  --color-orange-2: #ffeed1;
-  --color-orange-3: #ffe3b2;
-  --color-orange-4: #ffd080;
-  --color-orange-5: #ffbc4b;
-  --color-orange-6: #faa61a;
-  --color-orange-7: #dc8b05;
-  --color-orange-8: #aa6b04;
-  --color-orange-9: #784b03;
-  --color-orange-10: #503202;
+  --color-semantic-red-100: #fbe9ea;
+  --color-semantic-red-200: #f4babc;
+  --color-semantic-red-300: #ee999c;
+  --color-semantic-red-400: #e66b6f;
+  --color-semantic-red-500: #e14e53;
+  --color-semantic-red-600: #da2128;
+  --color-semantic-red-700: #c61f24;
+  --color-semantic-red-800: #9b181c;
+  --color-semantic-red-900: #781316;
+  --color-semantic-red-1000: #5c0e11;
 
-  --color-yellow-1: #fffce6;
-  --color-yellow-2: #fff4b0;
-  --color-yellow-3: #ffef8a;
-  --color-yellow-4: #ffe854;
-  --color-yellow-5: #ffe433;
-  --color-yellow-6: #ffdd00;
-  --color-yellow-7: #e8c900;
-  --color-yellow-8: #b59d00;
-  --color-yellow-9: #8c7a00;
-  --color-yellow-10: #6b5d00;
+  --color-semantic-orange-100: #fff6e5;
+  --color-semantic-orange-200: #ffeed1;
+  --color-semantic-orange-300: #ffe3b2;
+  --color-semantic-orange-400: #ffd080;
+  --color-semantic-orange-500: #ffbc4b;
+  --color-semantic-orange-600: #faa61a;
+  --color-semantic-orange-700: #dc8b05;
+  --color-semantic-orange-800: #aa6b04;
+  --color-semantic-orange-900: #784b03;
+  --color-semantic-orange-1000: #503202;
 
-  --color-green-1: #e9f4ef;
-  --color-green-2: #badecd;
-  --color-green-3: #99ceb4;
-  --color-green-4: #6bb892;
-  --color-green-5: #4eaa7d;
-  --color-green-6: #22955d;
-  --color-green-7: #1f8855;
-  --color-green-8: #186a42;
-  --color-green-9: #135233;
-  --color-green-10: #0e3f27;
+  --color-semantic-yellow-100: #fffce6;
+  --color-semantic-yellow-200: #fff4b0;
+  --color-semantic-yellow-300: #ffef8a;
+  --color-semantic-yellow-400: #ffe854;
+  --color-semantic-yellow-500: #ffe433;
+  --color-semantic-yellow-600: #ffdd00;
+  --color-semantic-yellow-700: #e8c900;
+  --color-semantic-yellow-800: #b59d00;
+  --color-semantic-yellow-900: #8c7a00;
+  --color-semantic-yellow-1000: #6b5d00;
 
-  --color-blue-1: #e7f0f9;
-  --color-blue-2: #b3d2ee;
-  --color-blue-3: #8ebce5;
-  --color-blue-4: #5b9dd9;
-  --color-blue-5: #3b8ad2;
-  --color-blue-6: #0a6dc7;
-  --color-blue-7: #0963b5;
-  --color-blue-8: #074d8d;
-  --color-blue-9: #063c6d;
-  --color-blue-10: #042e54;
+  --color-semantic-green-100: #e9f4ef;
+  --color-semantic-green-200: #badecd;
+  --color-semantic-green-300: #99ceb4;
+  --color-semantic-green-400: #6bb892;
+  --color-semantic-green-500: #4eaa7d;
+  --color-semantic-green-600: #22955d;
+  --color-semantic-green-700: #1f8855;
+  --color-semantic-green-800: #186a42;
+  --color-semantic-green-900: #135233;
+  --color-semantic-green-1000: #0e3f27;
 
-  --color-purple-1: #f4f0fa;
-  --color-purple-2: #dbd0f0;
-  --color-purple-3: #cabae8;
-  --color-purple-4: #b29ade;
-  --color-purple-5: #a386d7;
-  --color-purple-6: #8c68cd;
-  --color-purple-7: #7f5fbb;
-  --color-purple-8: #634a92;
-  --color-purple-9: #4d3971;
-  --color-purple-10: #3b2c56;
+  --color-semantic-blue-100: #e7f0f9;
+  --color-semantic-blue-200: #b3d2ee;
+  --color-semantic-blue-300: #8ebce5;
+  --color-semantic-blue-400: #5b9dd9;
+  --color-semantic-blue-500: #3b8ad2;
+  --color-semantic-blue-600: #0a6dc7;
+  --color-semantic-blue-700: #0963b5;
+  --color-semantic-blue-800: #074d8d;
+  --color-semantic-blue-900: #063c6d;
+  --color-semantic-blue-1000: #042e54;
+
+  --color-semantic-purple-100: #f4f0fa;
+  --color-semantic-purple-200: #dbd0f0;
+  --color-semantic-purple-300: #cabae8;
+  --color-semantic-purple-400: #b29ade;
+  --color-semantic-purple-500: #a386d7;
+  --color-semantic-purple-600: #8c68cd;
+  --color-semantic-purple-700: #7f5fbb;
+  --color-semantic-purple-800: #634a92;
+  --color-semantic-purple-900: #4d3971;
+  --color-semantic-purple-1000: #3b2c56;
 
   /* ---- Typography -------------------------------------------------------
    * Figma text styles collapse to 8 sizes: every style is 130% line-height,
@@ -174,6 +191,30 @@
    * 4px, not 16px. Stick to multiples of 4.
    */
   --spacing: 1px;
+  --spacing-0: 0px;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-5: 5px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-9: 9px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-50: 50px;
+  --spacing-52: 52px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
 
   /* ---- Radius -----------------------------------------------------------
    * Figma "Corner radius" page states the rule, not a scale:
@@ -205,35 +246,9 @@
     0 2px 4px 0 rgb(0 0 0 / 0.15), 0 2px 16px 6px rgb(0 0 0 / 0.15);
 }
 
-/* ---- Brand gradients ----------------------------------------------------
- * Figma: Brand/Gradient/Horizontal, Brand/Gradient/Vertical.
- * Stop positions are exact; the axis is derived from each style's
- * gradientTransform and should be eyeballed against Figma before sign-off.
- */
-@utility bg-brand-gradient-h {
-  background-image: linear-gradient(
-    to right,
-    #da2128 0%,
-    #da2128 50%,
-    #f9a61c 75%,
-    #f9c016 85%,
-    #ffdd00 100%
-  );
-}
-
-@utility bg-brand-gradient-v {
-  background-image: linear-gradient(
-    to bottom,
-    #ea1d25 50%,
-    #f99d1c 75%,
-    #fcb914 85%,
-    #facb0d 100%
-  );
-}
-
 /* Figma effect style "White text shadow" — for white text over imagery.
  * Modelled as text-shadow (Figma expresses it as a drop shadow; spread is dropped). */
-@utility text-shadow-white {
+@utility text-shadow-on-image {
   text-shadow:
     0 1px 8px rgb(0 0 0 / 0.6),
     0 1px 4px rgb(0 0 0 / 0.2);

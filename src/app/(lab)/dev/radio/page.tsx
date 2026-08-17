@@ -10,14 +10,14 @@ export default function RadioDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Radio — states × sizes</h1>
+      <h1 className="text-title2 font-semibold">Radio Button</h1>
 
       {SIZES.map((size) => (
         <section key={size} className="flex flex-col gap-12">
-          <h2 className="text-subheadline font-semibold text-neutral-7">
+          <h2 className="text-subheadline font-semibold text-neutral-700">
             {size}
           </h2>
-          <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-16">
+          <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-16">
             <Radio size={size} name={`static-${size}`} label="Unchecked" />
             <Radio
               size={size}
@@ -38,10 +38,10 @@ export default function RadioDevPage() {
       ))}
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Show Label = false
         </h2>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-16">
           <Radio
             showLabel={false}
             name="no-label"
@@ -57,10 +57,10 @@ export default function RadioDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Group (shared `name` — arrow keys move selection natively)
         </h2>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-16">
           <Radio
             name="fruit"
             label="Apple"
@@ -80,17 +80,17 @@ export default function RadioDevPage() {
             onChange={() => setGroup("c")}
           />
         </div>
-        <p className="text-caption1 text-neutral-6">Selected: {group}</p>
+        <p className="text-caption1 text-neutral-600">Selected: {group}</p>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard focus
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to the radio below to verify the focus-visible ring.
         </p>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-16">
           <Radio name="focus-demo" label="Focus me" />
         </div>
       </section>

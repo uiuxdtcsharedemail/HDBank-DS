@@ -51,9 +51,8 @@ import { cn } from "@/lib/cn";
  *     align MIN (icon top-aligns against text once it wraps to 2 lines).
  *     No named style exists for the fill or an effect (the inner-shadow
  *     effect on the node is present but `visible: false`) — mapped to the
- *     nearest raw value already used elsewhere in this codebase
- *     (`src/components/ui/card.tsx` uses the same `bg-[#000000]/NN` shape
- *     for its own unnamed black-overlay fill).
+ *     dedicated `overlay-tooltip` runtime token so the component contains no
+ *     raw color utility.
  *   Icon: instance "Small/Info", 16×16, white fill, traced as exact vector
  *     paths below (not a placeholder glyph).
  *   Text: Be Vietnam Pro Regular 14px / 130% line-height / -0.2px tracking —
@@ -189,7 +188,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     : children;
 
   const iconNode =
-    icon === false ? null : (icon ?? <InfoIcon className="size-16 shrink-0 text-brand-white" />);
+    icon === false ? null : (icon ?? <InfoIcon className="size-16 shrink-0 text-brand-solid-white" />);
 
   return (
     <span
@@ -208,14 +207,14 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
           className={cn(
             "absolute z-50 inline-flex w-max max-w-[358px] items-start gap-8",
             // No named Style for this fill (see file header) — raw value,
-            // same shape as the unnamed overlay in card.tsx.
-            "rounded-8 bg-[#000000]/75 px-16 py-8",
+            // Same shape as other unnamed overlays imported from Figma.
+            "rounded-8 bg-overlay-tooltip px-16 py-8",
             SIDE_POSITION[side],
             className,
           )}
         >
           {iconNode}
-          <span className="min-w-0 flex-1 text-subheadline font-regular text-brand-white">
+          <span className="min-w-0 flex-1 text-subheadline font-regular text-brand-solid-white">
             {content}
           </span>
         </span>

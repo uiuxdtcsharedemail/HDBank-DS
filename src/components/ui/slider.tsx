@@ -38,18 +38,18 @@ import { cn } from "@/lib/cn";
  * Colour provenance — flagged, not guessed:
  *   The track's inactive grey (raw, unstyled #F2F2F4) has no named Figma style
  *   and doesn't exactly match any token, but sits within 1-2 units of
- *   `neutral-2` (#F3F4F6) on every channel — near-certainly a hand-picked value
- *   that was meant to be neutral-2 and mapped here accordingly.
+ *   `neutral-200` (#F3F4F6) on every channel — near-certainly a hand-picked value
+ *   that was meant to be neutral-200 and mapped here accordingly.
  *   The active/filled colour is raw, unstyled #BE1128 — NOT this DS's
- *   `brand-red` (#DA2128). It exactly matches the outer component-set frame's
+ *   `brand-solid-red` (#DA2128). It exactly matches the outer component-set frame's
  *   selection-border colour, which DOES carry a named style: "Brand/Red",
  *   flagged `remote: true` by the Figma API — i.e. a foreign style leaked in
  *   from another file/library (see AGENTS.md "read-only workaround" +
  *   the project's "foreign Colors leak" note), not a token of this design
- *   system. Per that convention this is mapped to the DS's own `brand-red`
- *   (`red-6`, #DA2128) rather than reproduced as a literal #BE1128 or turned
+ *   system. Per that convention this is mapped to the DS's own `brand-solid-red`
+ *   (`semantic-red-600`, #DA2128) rather than reproduced as a literal #BE1128 or turned
  *   into a new token. Flag for the designer to purge/repaint in Figma.
- *   The thumb fill is plain white → `brand-white`.
+ *   The thumb fill is plain white → `brand-solid-white`.
  *   The thumb's two-layer shadow (0 6px 13px black/12%, 0 0.5px 4px black/12%)
  *   doesn't match any of this DS's shadow-1..5 elevation styles (same
  *   situation as Switch's thumb shadow) — kept as an arbitrary value rather
@@ -66,9 +66,9 @@ import { cn } from "@/lib/cn";
  *   default reads as specific to that one loan-term usage, not a general
  *   Slider default. The value label read raw SF Pro Medium 14 in the same
  *   foreign red flagged above → mapped to `text-subheadline font-medium
- *   text-brand-red`. The min/max captions read raw SF Pro Regular 12, fill
- *   #333333 which IS an exact match for `brand-black` → mapped to
- *   `text-caption1 font-regular text-brand-black`. SF Pro itself is a foreign
+ *   text-brand-solid-red`. The min/max captions read raw SF Pro Regular 12, fill
+ *   #333333 which IS an exact match for `brand-solid-black` → mapped to
+ *   `text-caption1 font-regular text-brand-solid-black`. SF Pro itself is a foreign
  *   font (this DS is Be Vietnam Pro throughout) and is not carried over.
  *
  * Interaction: a native `<input type="range">` drives drag + keyboard (arrow
@@ -108,7 +108,7 @@ const TRACK_INPUT = cn(
   // WebKit thumb.
   "[&::-webkit-slider-thumb]:mt-[-8px] [&::-webkit-slider-thumb]:size-20",
   "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full",
-  "[&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-brand-white",
+  "[&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-brand-solid-white",
   "[&::-webkit-slider-thumb]:cursor-pointer",
   `[&::-webkit-slider-thumb]:${THUMB_SHADOW}`,
   "disabled:[&::-webkit-slider-thumb]:cursor-not-allowed disabled:[&::-webkit-slider-thumb]:opacity-70",
@@ -116,7 +116,7 @@ const TRACK_INPUT = cn(
   "[&::-moz-range-track]:h-4 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-[var(--slider-track)]",
   "[&::-moz-range-progress]:h-4 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-[var(--slider-fill)]",
   "[&::-moz-range-thumb]:size-20 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0",
-  "[&::-moz-range-thumb]:bg-brand-white [&::-moz-range-thumb]:cursor-pointer",
+  "[&::-moz-range-thumb]:bg-brand-solid-white [&::-moz-range-thumb]:cursor-pointer",
   `[&::-moz-range-thumb]:${THUMB_SHADOW}`,
   "disabled:[&::-moz-range-thumb]:cursor-not-allowed disabled:[&::-moz-range-thumb]:opacity-70",
   // Firefox draws its own dotted focus box around the whole control by default.
@@ -181,7 +181,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
     return (
       <div className={cn("w-full", className)}>
         {showValue && (
-          <div className="mb-8 text-center text-subheadline font-medium text-brand-red">
+          <div className="mb-8 text-center text-subheadline font-medium text-brand-solid-red">
             {formatValue ? formatValue(current) : current}
           </div>
         )}
@@ -203,14 +203,14 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
           style={cssVars({
             "--slider-percent": `${percent}%`,
             "--slider-fill": disabled
-              ? "var(--color-neutral-4)"
-              : "var(--color-brand-red)",
-            "--slider-track": "var(--color-neutral-2)",
+              ? "var(--color-neutral-400)"
+              : "var(--color-brand-solid-red)",
+            "--slider-track": "var(--color-neutral-200)",
           })}
           {...props}
         />
         {showMinMax && (
-          <div className="mt-8 flex items-center justify-between text-caption1 font-regular text-brand-black">
+          <div className="mt-8 flex items-center justify-between text-caption1 font-regular text-brand-solid-black">
             <span>{minLabel ?? min}</span>
             <span>{maxLabel ?? max}</span>
           </div>
@@ -257,13 +257,13 @@ const RANGE_THUMB_INPUT = cn(
   "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-8px]",
   "[&::-webkit-slider-thumb]:size-20 [&::-webkit-slider-thumb]:appearance-none",
   "[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0",
-  "[&::-webkit-slider-thumb]:bg-brand-white [&::-webkit-slider-thumb]:cursor-pointer",
+  "[&::-webkit-slider-thumb]:bg-brand-solid-white [&::-webkit-slider-thumb]:cursor-pointer",
   `[&::-webkit-slider-thumb]:${THUMB_SHADOW}`,
   "disabled:[&::-webkit-slider-thumb]:cursor-not-allowed disabled:[&::-webkit-slider-thumb]:opacity-70",
   "[&::-moz-range-track]:bg-transparent",
   "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-20",
   "[&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0",
-  "[&::-moz-range-thumb]:bg-brand-white [&::-moz-range-thumb]:cursor-pointer",
+  "[&::-moz-range-thumb]:bg-brand-solid-white [&::-moz-range-thumb]:cursor-pointer",
   `[&::-moz-range-thumb]:${THUMB_SHADOW}`,
   "disabled:[&::-moz-range-thumb]:cursor-not-allowed disabled:[&::-moz-range-thumb]:opacity-70",
   "[&::-moz-focus-outer]:border-0",
@@ -299,12 +299,12 @@ export const SliderRange = forwardRef<HTMLDivElement, SliderRangeProps>(
     return (
       <div ref={ref} className={cn("relative h-20 w-full", className)} {...props}>
         {/* Track — Figma: full width, 4px, pill. */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-neutral-2" />
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-neutral-200" />
         {/* Fill — between the two thumbs. */}
         <div
           className={cn(
             "pointer-events-none absolute top-1/2 h-4 -translate-y-1/2 rounded-full",
-            disabled ? "bg-neutral-4" : "bg-brand-red",
+            disabled ? "bg-neutral-400" : "bg-brand-solid-red",
           )}
           style={{ left: `${loPercent}%`, right: `${100 - hiPercent}%` }}
         />

@@ -28,8 +28,8 @@ import { cn } from "@/lib/cn";
  * (20px) and the colour actually rendered by the default "Grey=false"
  * instance: sampled off the raster at ~#e63f40, which is not itself a design
  * token. Per AGENTS.md's foreign/raw-colour rule, that sample is mapped to
- * the nearest real DS token, `brand-red`, rather than hardcoded. Note this
- * deliberately diverges from `Spinner`'s own documented "brand-red only at
+ * the nearest real DS token, `brand-solid-red`, rather than hardcoded. Note this
+ * deliberately diverges from `Spinner`'s own documented "brand-solid-red only at
  * 48px, grey everywhere smaller" rule — that rule describes a different
  * component (the vector "Di-Bank Progress Spinner"). This raster loader is
  * red at 20px in Figma, so that is what's read off the node and ported, not
@@ -37,9 +37,9 @@ import { cn } from "@/lib/cn";
  * styling from a sibling's).
  *
  * Label — SF Pro Medium 14 / fill rgb(0.2,0.2,0.2) = #333333, an exact match
- * for AGENTS.md's brand black → `text-subheadline font-medium text-brand-black`.
+ * for AGENTS.md's brand black → `text-subheadline font-medium text-brand-solid-black`.
  * Bar — solid white fill + a 1px bottom hairline sampled at ~#e5e5e5, nearest
- * token `border-neutral-3` (#e5e7eb).
+ * token `border-neutral-300` (#e5e7eb).
  *
  * Real touch-drag physics (pull distance, elastic overscroll, release
  * threshold) are OUT OF SCOPE for this port — it implements the visual idle/
@@ -59,16 +59,16 @@ function RefreshRing({ className }: { className?: string }) {
           component that does document it). */}
       <span
         aria-hidden
-        className="absolute inset-0 rounded-full border-[3px] border-neutral-2 opacity-50"
+        className="absolute inset-0 rounded-full border-[3px] border-neutral-200 opacity-50"
       />
       {/* Figma "Grey=false" ring — sampled ~#e63f40 off the raster, mapped to
-          the nearest real token, brand-red. Spun via CSS since the source is
+          the nearest real token, brand-solid-red. Spun via CSS since the source is
           a static Lottie-derived image, not an animatable vector. */}
       <span
         aria-hidden
         className={cn(
           "absolute inset-0 animate-spin rounded-full border-[3px]",
-          "border-t-brand-red border-r-brand-red border-b-transparent border-l-transparent",
+          "border-t-brand-solid-red border-r-brand-solid-red border-b-transparent border-l-transparent",
           "motion-reduce:animate-none",
         )}
       />
@@ -115,13 +115,13 @@ export const PullToRefresh = forwardRef<HTMLDivElement, PullToRefreshProps>(
           role="status"
           aria-label="Đang tải lại"
           className={cn(
-            "overflow-hidden bg-brand-white transition-[height] duration-300 ease-out",
+            "overflow-hidden bg-brand-solid-white transition-[height] duration-300 ease-out",
             refreshing ? "h-56" : "h-0",
           )}
         >
-          <div className="flex h-56 items-center justify-center gap-4 border-b border-neutral-3">
+          <div className="flex h-56 items-center justify-center gap-4 border-b border-neutral-300">
             <RefreshRing />
-            <span className="text-subheadline font-medium whitespace-nowrap text-brand-black">
+            <span className="text-subheadline font-medium whitespace-nowrap text-brand-solid-black">
               {label}
             </span>
           </div>

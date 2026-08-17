@@ -29,28 +29,28 @@ const StarIcon = () => (
 export default function ChipDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Chip — states × sizes × surfaces</h1>
+      <h1 className="text-title2 font-semibold">Chip</h1>
 
       {SIZES.map((size) => (
         <section key={size} className="flex flex-col gap-24">
-          <h2 className="text-subheadline font-semibold text-neutral-7">
+          <h2 className="text-subheadline font-semibold text-neutral-700">
             Size={size}
           </h2>
 
           <div className="flex flex-col gap-12">
-            <span className="text-caption1 text-neutral-6">
+            <span className="text-caption1 text-neutral-600">
               On White-bg?=false (over the brand gradient)
             </span>
-            <div className="flex flex-wrap items-center gap-16 rounded-12 bg-brand-gradient-h p-16">
+            <div className="flex flex-wrap items-center gap-16 rounded-12 bg-brand-gradient-horizontal p-16">
               <StateRow size={size} onWhiteBg={false} />
             </div>
           </div>
 
           <div className="flex flex-col gap-12">
-            <span className="text-caption1 text-neutral-6">
+            <span className="text-caption1 text-neutral-600">
               On White-bg?=true
             </span>
-            <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-1 p-16">
+            <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-100 p-16">
               <StateRow size={size} onWhiteBg={true} />
             </div>
           </div>
@@ -58,10 +58,10 @@ export default function ChipDevPage() {
       ))}
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Trailing icon (dropdown affordance) — small
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           <Chip trailingIcon={<ChevronDown />}>Bộ lọc</Chip>
           <Chip selected trailingIcon={<ChevronDown />}>
             Bộ lọc
@@ -70,19 +70,19 @@ export default function ChipDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Removable — small
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           <RemovableDemo />
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Large with header / subtext / leading icon
         </h2>
-        <div className="flex flex-wrap items-start gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-start gap-12 rounded-12 bg-neutral-100 p-16">
           <Chip
             size="large"
             leadingIcon={<StarIcon />}
@@ -167,7 +167,7 @@ function RemovableDemo() {
         </Chip>
       ))}
       {chips.length === 0 && (
-        <span className="text-caption1 text-neutral-6">
+        <span className="text-caption1 text-neutral-600">
           All chips removed — reload to reset.
         </span>
       )}

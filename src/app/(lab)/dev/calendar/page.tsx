@@ -25,17 +25,17 @@ export default function CalendarDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Date Picker — calendar grid</h1>
+      <h1 className="text-title2 font-semibold">Date Picker</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Single date (controlled) — selected: {formatDate(single)}
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Click a day, use prev/next to cross a month boundary, or Tab in and use arrow keys +
           Enter.
         </p>
-        <div className="w-fit rounded-12 bg-neutral-1 p-16">
+        <div className="w-fit rounded-12 bg-neutral-100 p-16">
           <Calendar
             value={single}
             onChange={setSingle}
@@ -46,14 +46,14 @@ export default function CalendarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Range (Figma &quot;Has Range?=true&quot;) — {formatDate(range.start)} →{" "}
           {formatDate(range.end)}
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           First click sets the start, second sets the end (or restarts if before the start).
         </p>
-        <div className="w-fit rounded-12 bg-neutral-1 p-16">
+        <div className="w-fit rounded-12 bg-neutral-100 p-16">
           <Calendar
             mode="range"
             rangeValue={range}
@@ -65,25 +65,25 @@ export default function CalendarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           min / max — selected: {formatDate(bounded)}
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Days before the 3rd or after the 24th of the current month are disabled (Neutral/4,
           inferred — not a Figma variant, see the component doc comment).
         </p>
-        <div className="w-fit rounded-12 bg-neutral-1 p-16">
+        <div className="w-fit rounded-12 bg-neutral-100 p-16">
           <Calendar value={bounded} onChange={setBounded} min={min} max={max} />
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">Uncontrolled month</h2>
-        <p className="text-caption1 text-neutral-6">
+        <h2 className="text-subheadline font-semibold text-neutral-700">Uncontrolled month</h2>
+        <p className="text-caption1 text-neutral-600">
           No <code>month</code>/<code>onMonthChange</code> passed — the component tracks its own
           displayed month, defaulting to the selection&apos;s (or today&apos;s) month.
         </p>
-        <div className="w-fit rounded-12 bg-neutral-1 p-16">
+        <div className="w-fit rounded-12 bg-neutral-100 p-16">
           <Calendar />
         </div>
       </section>

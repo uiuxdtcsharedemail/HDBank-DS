@@ -11,8 +11,8 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Prototype Lab — DS Đi-HDBank",
-  description: "Prototype UI/UX dựng bằng design system Đi-HDBank.",
+  title: "Đi HDBank DS",
+  description: "Prototype UI/UX dựng bằng Đi HDBank DS.",
 };
 
 export default function RootLayout({

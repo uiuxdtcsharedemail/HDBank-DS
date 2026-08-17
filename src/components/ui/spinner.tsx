@@ -24,7 +24,7 @@ import { cn } from "@/lib/cn";
  * 16→2.4 — rounded to whole pixels since CSS border-width takes integers.
  *
  * Colour is NOT a free variable — Figma bakes it into the size axis:
- * only the 48px variant's "Active" arc uses Brand/Solid/Red (`brand-red`);
+ * only the 48px variant's "Active" arc uses Brand/Solid/Red (`brand-solid-red`);
  * every other size (32/24/20/16) reads Neutral/5 grey. This is a deliberate
  * hierarchy (only the primary/large spinner carries the brand accent) — per
  * AGENTS.md, states/sizes are not extrapolated from a sibling, so the four
@@ -57,13 +57,13 @@ const STROKE: Record<SpinnerSize, string> = {
   "16": "border-[2px]",
 };
 
-// Figma: "Active" arc fill — brand-red only at 48px, Neutral/5 everywhere else.
+// Figma: "Active" arc fill — brand-solid-red only at 48px, Neutral/5 everywhere else.
 const ACTIVE: Record<SpinnerSize, string> = {
-  "48": "border-t-brand-red border-r-brand-red",
-  "32": "border-t-neutral-5 border-r-neutral-5",
-  "24": "border-t-neutral-5 border-r-neutral-5",
-  "20": "border-t-neutral-5 border-r-neutral-5",
-  "16": "border-t-neutral-5 border-r-neutral-5",
+  "48": "border-t-brand-solid-red border-r-brand-solid-red",
+  "32": "border-t-neutral-500 border-r-neutral-500",
+  "24": "border-t-neutral-500 border-r-neutral-500",
+  "20": "border-t-neutral-500 border-r-neutral-500",
+  "16": "border-t-neutral-500 border-r-neutral-500",
 };
 
 export interface SpinnerProps extends HTMLAttributes<HTMLDivElement> {
@@ -87,7 +87,7 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
         <span
           aria-hidden
           className={cn(
-            "absolute inset-0 rounded-full border-neutral-2 opacity-50",
+            "absolute inset-0 rounded-full border-neutral-200 opacity-50",
             STROKE[size],
           )}
         />

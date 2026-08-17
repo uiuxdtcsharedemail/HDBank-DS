@@ -1,0 +1,108 @@
+{
+  "$description": "Color tokens v2 of Đi HDBank DS. Names encode role, hue and intensity for deterministic AI selection.",
+  "base": {
+    "color-transparent": "transparent",
+    "color-current": "currentColor",
+    "color-press-overlay": "rgb(0 0 0 / 0.15)",
+    "color-overlay-tooltip": "rgb(0 0 0 / 0.75)"
+  },
+  "brand": {
+    "solid": {
+      "brand-solid-red": "#da2128",
+      "brand-solid-orange": "#faa61a",
+      "brand-solid-yellow": "#ffdd00",
+      "brand-solid-black": "#333333",
+      "brand-solid-white": "#ffffff"
+    },
+    "gradient": {
+      "brand-gradient-horizontal": "linear-gradient(to right, #da2128 0%, #da2128 50%, #f9a61c 75%, #f9c016 85%, #ffdd00 100%)",
+      "brand-gradient-vertical": "linear-gradient(to bottom, #ea1d25 50%, #f99d1c 75%, #fcb914 85%, #facb0d 100%)"
+    }
+  },
+  "neutral": {
+    "neutral-100": "#f9fafb",
+    "neutral-200": "#f3f4f6",
+    "neutral-300": "#e5e7eb",
+    "neutral-400": "#d2d6db",
+    "neutral-500": "#9da4ae",
+    "neutral-600": "#6c737f",
+    "neutral-700": "#4d5761",
+    "neutral-800": "#384250",
+    "neutral-900": "#1f2a37",
+    "neutral-1000": "#111927"
+  },
+  "semantic": {
+    "red": {
+      "semantic-red-100": "#fbe9ea",
+      "semantic-red-200": "#f4babc",
+      "semantic-red-300": "#ee999c",
+      "semantic-red-400": "#e66b6f",
+      "semantic-red-500": "#e14e53",
+      "semantic-red-600": "#da2128",
+      "semantic-red-700": "#c61f24",
+      "semantic-red-800": "#9b181c",
+      "semantic-red-900": "#781316",
+      "semantic-red-1000": "#5c0e11"
+    },
+    "orange": {
+      "semantic-orange-100": "#fff6e5",
+      "semantic-orange-200": "#ffeed1",
+      "semantic-orange-300": "#ffe3b2",
+      "semantic-orange-400": "#ffd080",
+      "semantic-orange-500": "#ffbc4b",
+      "semantic-orange-600": "#faa61a",
+      "semantic-orange-700": "#dc8b05",
+      "semantic-orange-800": "#aa6b04",
+      "semantic-orange-900": "#784b03",
+      "semantic-orange-1000": "#503202"
+    },
+    "yellow": {
+      "semantic-yellow-100": "#fffce6",
+      "semantic-yellow-200": "#fff4b0",
+      "semantic-yellow-300": "#ffef8a",
+      "semantic-yellow-400": "#ffe854",
+      "semantic-yellow-500": "#ffe433",
+      "semantic-yellow-600": "#ffdd00",
+      "semantic-yellow-700": "#e8c900",
+      "semantic-yellow-800": "#b59d00",
+      "semantic-yellow-900": "#8c7a00",
+      "semantic-yellow-1000": "#6b5d00"
+    },
+    "green": {
+      "semantic-green-100": "#e9f4ef",
+      "semantic-green-200": "#badecd",
+      "semantic-green-300": "#99ceb4",
+      "semantic-green-400": "#6bb892",
+      "semantic-green-500": "#4eaa7d",
+      "semantic-green-600": "#22955d",
+      "semantic-green-700": "#1f8855",
+      "semantic-green-800": "#186a42",
+      "semantic-green-900": "#135233",
+      "semantic-green-1000": "#0e3f27"
+    },
+    "blue": {
+      "semantic-blue-100": "#e7f0f9",
+      "semantic-blue-200": "#b3d2ee",
+      "semantic-blue-300": "#8ebce5",
+      "semantic-blue-400": "#5b9dd9",
+      "semantic-blue-500": "#3b8ad2",
+      "semantic-blue-600": "#0a6dc7",
+      "semantic-blue-700": "#0963b5",
+      "semantic-blue-800": "#074d8d",
+      "semantic-blue-900": "#063c6d",
+      "semantic-blue-1000": "#042e54"
+    },
+    "purple": {
+      "semantic-purple-100": "#f4f0fa",
+      "semantic-purple-200": "#dbd0f0",
+      "semantic-purple-300": "#cabae8",
+      "semantic-purple-400": "#b29ade",
+      "semantic-purple-500": "#a386d7",
+      "semantic-purple-600": "#8c68cd",
+      "semantic-purple-700": "#7f5fbb",
+      "semantic-purple-800": "#634a92",
+      "semantic-purple-900": "#4d3971",
+      "semantic-purple-1000": "#3b2c56"
+    }
+  }
+}

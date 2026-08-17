@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { cn } from "@/lib/cn";
 
 /** Figma's own demo icon for this component ("help_outline", Material
  *  Outlined, 20×20 vector in a 24×24 box) — read directly off the node's
@@ -17,7 +18,11 @@ import {
  *  header — see accordion.tsx's file-level doc comment. */
 function HelpIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className={className} aria-hidden>
+    <svg
+      viewBox="0 0 20 20"
+      className={cn("text-brand-solid-red", className)}
+      aria-hidden
+    >
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -48,13 +53,13 @@ export default function AccordionDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Accordion — Expand × withBG</h1>
+      <h1 className="text-title2 font-semibold">Accordion</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           withBG=false — panel is its own Neutral/2 card (Figma default)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion defaultValue="q1">
             <AccordionItem value="q1">
               <AccordionTrigger icon={<HelpIcon />}>{TITLE}</AccordionTrigger>
@@ -65,10 +70,10 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           withBG=true — item itself is the Neutral/2 card
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion defaultValue="q2">
             <AccordionItem value="q2" withBG>
               <AccordionTrigger icon={<HelpIcon />}>{TITLE}</AccordionTrigger>
@@ -79,10 +84,10 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           No icon slot — chevron-only header
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion defaultValue="q3">
             <AccordionItem value="q3" withBG>
               <AccordionTrigger>{TITLE}</AccordionTrigger>
@@ -93,16 +98,16 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           type=&quot;single&quot; (default) — opening one closes the others
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion defaultValue="s1">
-            <AccordionItem value="s1" className="border-b border-neutral-3 pb-16">
+            <AccordionItem value="s1" className="border-b border-neutral-300 pb-16">
               <AccordionTrigger icon={<HelpIcon />}>First question</AccordionTrigger>
               <AccordionContent>{CONTENT}</AccordionContent>
             </AccordionItem>
-            <AccordionItem value="s2" className="border-b border-neutral-3 pb-16">
+            <AccordionItem value="s2" className="border-b border-neutral-300 pb-16">
               <AccordionTrigger icon={<HelpIcon />}>Second question</AccordionTrigger>
               <AccordionContent>{CONTENT}</AccordionContent>
             </AccordionItem>
@@ -115,11 +120,11 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           type=&quot;multiple&quot; — several items open at once (inferred
           extension, not read off Figma — see accordion.tsx doc comment)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion type="multiple" defaultValue={["m1", "m2"]}>
             <AccordionItem value="m1" withBG className="mb-8">
               <AccordionTrigger icon={<HelpIcon />}>First question</AccordionTrigger>
@@ -138,10 +143,10 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Controlled
         </h2>
-        <div className="flex flex-col gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-12 rounded-12 bg-neutral-100 p-16">
           <Accordion value={controlled} onValueChange={(v) => setControlled(v as string)}>
             <AccordionItem value="first">
               <AccordionTrigger>First panel</AccordionTrigger>
@@ -152,7 +157,7 @@ export default function AccordionDevPage() {
               <AccordionContent>{CONTENT}</AccordionContent>
             </AccordionItem>
           </Accordion>
-          <p className="text-caption1 text-neutral-6">
+          <p className="text-caption1 text-neutral-600">
             External state controls which panel is open — currently &quot;
             {controlled}&quot;.
           </p>
@@ -160,15 +165,15 @@ export default function AccordionDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard focus
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to the header below, then press Enter or Space to toggle — Figma
           draws no focus ring for this component (matches AGENTS.md: no
           invented focus rings).
         </p>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Accordion>
             <AccordionItem value="kb">
               <AccordionTrigger icon={<HelpIcon />}>{TITLE}</AccordionTrigger>

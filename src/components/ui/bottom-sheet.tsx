@@ -89,7 +89,7 @@ import { cn } from "@/lib/cn";
  *     applied here either, for the same reason.
  *   - Scrim/backdrop: no scrim, overlay, or backdrop layer exists anywhere on
  *     the Bottom-sheet page (searched by name across the whole page) — the
- *     library does not model it. `bg-neutral-10/40` below is this port's own
+ *     library does not model it. `bg-neutral-1000/40` below is this port's own
  *     reasonable default (darkest neutral, 40% — the same opacity Dropdown
  *     Menu's foreign "Shadow/Small" reads at), not a value read from Figma.
  *     Flagging so the designer can add a real scrim spec if one exists.
@@ -186,7 +186,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
           aria-hidden
           onClick={() => onOpenChange(false)}
           className={cn(
-            "absolute inset-0 bg-neutral-10/40 transition-opacity duration-300",
+            "absolute inset-0 bg-neutral-1000/40 transition-opacity duration-300",
             visible ? "opacity-100" : "opacity-0",
           )}
         />
@@ -199,7 +199,7 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
           tabIndex={-1}
           className={cn(
             "relative flex w-full max-h-[90vh] flex-col overflow-hidden",
-            "rounded-t-16 bg-brand-white outline-none",
+            "rounded-t-16 bg-brand-solid-white outline-none",
             "transition-transform duration-300 ease-out",
             visible ? "translate-y-0" : "translate-y-full",
             className,
@@ -207,10 +207,10 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
           {...props}
         >
           {/* Header — Figma ".Bottom sheet / Header": shrink-0, never scrolls. */}
-          <div className="flex shrink-0 flex-col bg-brand-white">
+          <div className="flex shrink-0 flex-col bg-brand-solid-white">
             {/* Indicator — Figma "Knock": 40×4 pill, centered. */}
             <div className="flex flex-col items-center gap-8 px-16 py-12">
-              <span aria-hidden className="h-4 w-40 rounded-full bg-neutral-3" />
+              <span aria-hidden className="h-4 w-40 rounded-full bg-neutral-300" />
             </div>
 
             {/* Content — Heading/Subhead (left, grows) + optional trailing action. */}
@@ -218,12 +218,12 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
               <div className="flex min-w-0 flex-1 flex-col gap-4">
                 <h2
                   id={headingId}
-                  className="text-title3 font-semibold text-brand-black"
+                  className="text-title3 font-semibold text-brand-solid-black"
                 >
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="text-subheadline font-regular text-neutral-6">
+                  <p className="text-subheadline font-regular text-neutral-600">
                     {subtitle}
                   </p>
                 )}

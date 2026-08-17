@@ -38,23 +38,23 @@ import { cn } from "@/lib/cn";
  *     the confusing "Theme" naming forward.
  *
  * `activeColor="red"` is the default: it is Pagination's active-page accent
- * too (`bg-red-6`, i.e. `brand-red`), so the two components read as one
+ * too (`bg-semantic-red-600`, i.e. `brand-solid-red`), so the two components read as one
  * family. Unlike Pagination's chip fill (raw `#BE1128`, a foreign hex mapped
- * onto `brand-red`), this component's red is NOT contamination — `Circle`'s
+ * onto `brand-solid-red`), this component's red is NOT contamination — `Circle`'s
  * fill resolves via a real, non-remote style "Brand/Solid/Red" to the exact
- * value `#DA2128`, matching `--color-brand-red` in tokens.css to the bit.
+ * value `#DA2128`, matching `--color-brand-solid-red` in tokens.css to the bit.
  *
  * Colour/style provenance:
- *   inactive dot  → fillStyle "Neutral/1" (#F9FAFB) → `bg-neutral-1`, exact.
- *   active, red   → fillStyle "Brand/Solid/Red" (#DA2128) → `bg-brand-red`,
+ *   inactive dot  → fillStyle "Neutral/1" (#F9FAFB) → `bg-neutral-100`, exact.
+ *   active, red   → fillStyle "Brand/Solid/Red" (#DA2128) → `bg-brand-solid-red`,
  *                    exact — plus a solid 1px white stroke, reproduced as
- *                    `border border-brand-white`.
+ *                    `border border-brand-solid-white`.
  *   active, white → fill is NOT a flat colour: a 6-stop diagonal linear
  *                    gradient from white (0%) through a barely-warm off-white
  *                    to a faint pink-white (100%), stroke is the same
  *                    gradient at 80% opacity. Every stop sits between
  *                    RGB(253,246,246) and pure white — imperceptible at an
- *                    8px dot. Approximated here as solid `bg-brand-white`
+ *                    8px dot. Approximated here as solid `bg-brand-solid-white`
  *                    with no stroke (the read stroke is functionally
  *                    invisible against the matching-white fill at this size).
  *                    Flagged as an approximation, not a re-measurement.
@@ -120,12 +120,12 @@ export const Indicator = forwardRef<HTMLDivElement, IndicatorProps>(
               onClick={interactive ? () => onDotClick!(page) : undefined}
               className={cn(
                 "size-8 shrink-0 rounded-full transition-colors",
-                "data-[state=inactive]:bg-neutral-1",
+                "data-[state=inactive]:bg-neutral-100",
                 activeColor === "white"
-                  ? "data-[state=active]:bg-brand-white"
+                  ? "data-[state=active]:bg-brand-solid-white"
                   : cn(
-                      "data-[state=active]:border data-[state=active]:border-brand-white",
-                      "data-[state=active]:bg-brand-red",
+                      "data-[state=active]:border data-[state=active]:border-brand-solid-white",
+                      "data-[state=active]:bg-brand-solid-red",
                     ),
               )}
             />

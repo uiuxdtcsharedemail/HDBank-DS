@@ -185,10 +185,10 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
           "flex overflow-x-auto",
           // Figma: 1px Neutral/3 baseline spanning the whole row; each selected
           // underlined trigger's own 2px red Indicator sits on top of it.
-          variant === "underlined" && "border-b border-neutral-3",
+          variant === "underlined" && "border-b border-neutral-300",
           // Figma: 2px padding "track" + rounded-8, Neutral/3 fill — a segmented
           // control housing the pill-shaped triggers.
-          variant === "solid" && "gap-0 rounded-8 bg-neutral-3 p-2",
+          variant === "solid" && "gap-0 rounded-8 bg-neutral-300 p-2",
           className,
         )}
         {...props}
@@ -248,16 +248,16 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
               // Figma: Label is ALWAYS Subheadline/Bold for this variant — only the
               // colour changes between default and selected (unlike "solid", which
               // also swaps the weight). Do not assume uniform behaviour across variants.
-              "text-subheadline font-bold text-neutral-5",
-              "group-data-[state=selected]:text-brand-red",
-              "group-data-[state=disabled]:text-neutral-4",
+              "text-subheadline font-bold text-neutral-500",
+              "group-data-[state=selected]:text-brand-solid-red",
+              "group-data-[state=disabled]:text-neutral-400",
             )}
           >
             {children}
             {dot && (
               <span
                 aria-hidden
-                className="size-4 shrink-0 rounded-full bg-brand-orange"
+                className="size-4 shrink-0 rounded-full bg-brand-solid-orange"
               />
             )}
           </span>
@@ -265,7 +265,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
             aria-hidden
             className={cn(
               "h-2 w-full bg-transparent",
-              "group-data-[state=selected]:bg-brand-red",
+              "group-data-[state=selected]:bg-brand-solid-red",
             )}
           />
         </>
@@ -276,9 +276,9 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
             // Figma: "solid" swaps BOTH weight and colour on selection (Regular →
             // Bold, Neutral/5 → Brand/Solid/Black), plus a white pill fill —
             // different from "underlined", which only ever changes colour.
-            "text-subheadline font-regular text-neutral-5",
-            "group-data-[state=selected]:bg-brand-white group-data-[state=selected]:font-bold group-data-[state=selected]:text-brand-black",
-            "group-data-[state=disabled]:text-neutral-4",
+            "text-subheadline font-regular text-neutral-500",
+            "group-data-[state=selected]:bg-brand-solid-white group-data-[state=selected]:font-bold group-data-[state=selected]:text-brand-solid-black",
+            "group-data-[state=disabled]:text-neutral-400",
           )}
         >
           {children}

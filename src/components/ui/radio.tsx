@@ -38,7 +38,7 @@ import { cn } from "@/lib/cn";
  *   - The checked/enabled ring's white fill resolves to a remote "Mono/White"
  *     style, while the unchecked ring's identical-looking white fill is the local
  *     "Brand/Solid/White". Same colour, foreign token on one side; both map to
- *     this DS's local `brand-white`.
+ *     this DS's local `brand-solid-white`.
  */
 
 export type RadioSize = "small" | "large";
@@ -58,15 +58,15 @@ const SIZE: Record<
  * in both — there is no uniform "selected" treatment to assume.
  */
 const RING_STATUS: Record<"unchecked" | "checked", string> = {
-  unchecked: "bg-brand-white border-neutral-5",
-  checked: "bg-brand-white border-neutral-6",
+  unchecked: "bg-brand-solid-white border-neutral-500",
+  checked: "bg-brand-solid-white border-neutral-600",
 };
 
 /** Disabled overrides fill/stroke the same way regardless of Checked?. */
-const RING_DISABLED = "bg-neutral-2 border-neutral-4";
+const RING_DISABLED = "bg-neutral-200 border-neutral-400";
 
 /** Dot fill: brand red when enabled, Neutral/5 when disabled. Only rendered when checked. */
-const DOT_COLOR = { enabled: "bg-brand-red", disabled: "bg-neutral-5" };
+const DOT_COLOR = { enabled: "bg-brand-solid-red", disabled: "bg-neutral-500" };
 
 export interface RadioProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
@@ -150,7 +150,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
           </span>
         </span>
         {showLabel && (
-          <span className={cn(sizing.text, "font-regular text-brand-black")}>
+          <span className={cn(sizing.text, "font-regular text-brand-solid-black")}>
             {label}
           </span>
         )}

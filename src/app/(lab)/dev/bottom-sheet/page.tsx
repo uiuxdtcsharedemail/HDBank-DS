@@ -18,7 +18,7 @@ export default function BottomSheetDevPage() {
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
       <div className="flex flex-col gap-4">
         <h1 className="text-title2 font-semibold">Bottom-sheet</h1>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Escape and backdrop-click both close every sheet below. Body scroll
           is locked while any sheet is open. The last example forces a scroll
           to show the header staying fixed while only the body scrolls, per
@@ -28,10 +28,10 @@ export default function BottomSheetDevPage() {
 
       {/* Default — title only, real List Item navigation rows as body content */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Default — title + List Item rows
         </h2>
-        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-100 p-16">
           <Button onClick={() => setBasicOpen(true)}>Open sheet</Button>
         </div>
         <BottomSheet
@@ -52,10 +52,10 @@ export default function BottomSheetDevPage() {
 
       {/* Subtitle + headerAction — mirrors Figma's Header "Has Action?" example */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Subtitle + header action (Đặt lại / Lưu)
         </h2>
-        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-100 p-16">
           <Button onClick={() => setActionOpen(true)}>Open sheet</Button>
         </div>
         <BottomSheet
@@ -82,7 +82,7 @@ export default function BottomSheetDevPage() {
             </>
           }
         >
-          <p className="text-body text-neutral-7">
+          <p className="text-body text-neutral-700">
             Nội dung bộ lọc — ngày, loại giao dịch, số tiền…
           </p>
         </BottomSheet>
@@ -90,10 +90,10 @@ export default function BottomSheetDevPage() {
 
       {/* Select — real Radio inside real List Item, plus a footer Button */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Select — List Item + Radio + footer Button
         </h2>
-        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-100 p-16">
           <Button onClick={() => setSelectOpen(true)}>Open sheet</Button>
         </div>
         <BottomSheet
@@ -135,10 +135,10 @@ export default function BottomSheetDevPage() {
 
       {/* Long content — proves max-h + scroll-body-not-header */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Long content — header stays fixed, body scrolls
         </h2>
-        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-100 p-16">
           <Button onClick={() => setLongOpen(true)}>Open sheet</Button>
         </div>
         <BottomSheet

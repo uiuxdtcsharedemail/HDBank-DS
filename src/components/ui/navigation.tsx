@@ -63,7 +63,7 @@ import { cn } from "@/lib/cn";
  * 1–2 action icons with a vertical divider between two. Below `.App header`
  * sits a 1px divider, style name **"Stroke/Gray", `remote: true`** — a
  * foreign ref, not a real DS style (see AGENTS.md "Foreign refs"). Mapped to
- * `border-neutral-3`, this DS's real divider token everywhere else
+ * `border-neutral-300`, this DS's real divider token everywhere else
  * (Tabs, Checkbox). The `.Status-bar` instance and the near-invisible
  * "Blur BG" rectangle (white @ 1% opacity) at the top of every variant are
  * both dropped — see inventory note 5 above.
@@ -101,10 +101,10 @@ import { cn } from "@/lib/cn";
  * Since this DS has no token-based colored-bar option to reuse here and "no
  * invented focus rings — the selected-item treatment is the affordance" is a
  * hard constraint, the affordance had to be ADAPTED (not literally read) to
- * remain visible on a neutral bar: unselected icon/label → `neutral-6`
+ * remain visible on a neutral bar: unselected icon/label → `neutral-600`
  * (muted, INFERRED — the false/inactive state could not be read at all),
- * selected icon/label → `brand-black` (the one value actually read), and the
- * white 2px indicator line → `brand-red` (this DS's established selected/
+ * selected icon/label → `brand-solid-black` (the one value actually read), and the
+ * white 2px indicator line → `brand-solid-red` (this DS's established selected/
  * active accent everywhere else selection needs a colour — Tabs, Button,
  * Badge). The white gradient "glow" wash is dropped rather than
  * approximated — recolouring it would be invention on top of invention.
@@ -195,14 +195,14 @@ export const HeaderBar = forwardRef<HTMLElement, HeaderBarProps>(function Header
   const isTwoAction = TWO_ACTION_VARIANTS.includes(variant);
   const isLogo = variant === "logo";
   const isProgress = variant === "progress";
-  const fg = white ? "text-brand-white" : "text-brand-black";
+  const fg = white ? "text-brand-solid-white" : "text-brand-solid-black";
 
   return (
     <header
       ref={ref}
       className={cn(
-        "flex h-44 w-full items-center gap-8 border-b border-neutral-3 px-8",
-        white ? "bg-transparent" : "bg-brand-white",
+        "flex h-44 w-full items-center gap-8 border-b border-neutral-300 px-8",
+        white ? "bg-transparent" : "bg-brand-solid-white",
         className,
       )}
       {...props}
@@ -229,7 +229,7 @@ export const HeaderBar = forwardRef<HTMLElement, HeaderBarProps>(function Header
       {/* Middle — Figma ".App header / Middle" */}
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
         {isLogo ? (
-          (logo ?? <span className="text-title3 font-bold text-brand-red">HDBank</span>)
+          (logo ?? <span className="text-title3 font-bold text-brand-solid-red">HDBank</span>)
         ) : isProgress ? (
           <ProgressBar current={progress?.current ?? 1} total={progress?.total ?? 6} />
         ) : (
@@ -238,7 +238,7 @@ export const HeaderBar = forwardRef<HTMLElement, HeaderBarProps>(function Header
               <span className={cn("truncate text-title3 font-semibold", fg)}>{title}</span>
             )}
             {description != null && (
-              <span className="truncate text-caption1 text-neutral-6">{description}</span>
+              <span className="truncate text-caption1 text-neutral-600">{description}</span>
             )}
           </>
         )}
@@ -251,7 +251,7 @@ export const HeaderBar = forwardRef<HTMLElement, HeaderBarProps>(function Header
           {primaryAction}
           {isTwoAction && secondaryAction && (
             <>
-              <span aria-hidden className="h-24 w-px bg-neutral-3" />
+              <span aria-hidden className="h-24 w-px bg-neutral-300" />
               {secondaryAction}
             </>
           )}
@@ -270,7 +270,7 @@ function ProgressBar({ current, total }: { current: number; total: number }) {
         <span
           key={i}
           aria-hidden
-          className={cn("h-4 flex-1 rounded-full", i < current ? "bg-brand-red" : "bg-neutral-4")}
+          className={cn("h-4 flex-1 rounded-full", i < current ? "bg-brand-solid-red" : "bg-neutral-400")}
         />
       ))}
     </div>
@@ -299,7 +299,7 @@ export const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(functio
       role="navigation"
       aria-label={ariaLabel}
       className={cn(
-        "flex w-full items-stretch border-t border-neutral-3 bg-brand-white",
+        "flex w-full items-stretch border-t border-neutral-300 bg-brand-solid-white",
         className,
       )}
       {...props}
@@ -340,35 +340,35 @@ export const NavigationItem = forwardRef<HTMLButtonElement, NavigationItemProps>
         {...props}
       >
         {/* Selected indicator — Figma draws a Brand/Solid/White 2px line here,
-            calibrated for a colored bar. Adapted to brand-red — see doc comment. */}
+            calibrated for a colored bar. Adapted to brand-solid-red — see doc comment. */}
         <span
           aria-hidden
-          className="absolute inset-x-0 top-0 h-2 bg-transparent group-data-[state=selected]:bg-brand-red"
+          className="absolute inset-x-0 top-0 h-2 bg-transparent group-data-[state=selected]:bg-brand-solid-red"
         />
 
         {badge && (
           <span className="absolute -top-28 left-1/2 flex -translate-x-1/2 flex-col items-center">
-            <span className="rounded-8 bg-brand-white px-4 py-4 text-caption2 font-semibold whitespace-nowrap text-brand-red shadow-3">
+            <span className="rounded-8 bg-brand-solid-white px-4 py-4 text-caption2 font-semibold whitespace-nowrap text-brand-solid-red shadow-3">
               {badge}
             </span>
             {/* Pointer triangle — Figma draws a dedicated vector; stand-in via clip-path. */}
-            <span aria-hidden className="h-4 w-8 bg-brand-white [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+            <span aria-hidden className="h-4 w-8 bg-brand-solid-white [clip-path:polygon(0_0,100%_0,50%_100%)]" />
           </span>
         )}
 
         <span
           aria-hidden
           className={cn(
-            "flex h-40 w-full items-center justify-center text-neutral-6 [&_svg]:size-24",
-            "group-data-[state=selected]:text-brand-black",
+            "flex h-40 w-full items-center justify-center text-neutral-600 [&_svg]:size-24",
+            "group-data-[state=selected]:text-brand-solid-black",
           )}
         >
           {icon}
         </span>
         <span
           className={cn(
-            "mt-4 text-caption2 leading-none font-bold text-neutral-6",
-            "group-data-[state=selected]:text-brand-black",
+            "mt-4 text-caption2 leading-none font-bold text-neutral-600",
+            "group-data-[state=selected]:text-brand-solid-black",
           )}
         >
           {label}

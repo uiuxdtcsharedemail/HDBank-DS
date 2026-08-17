@@ -28,14 +28,14 @@ import { cn } from "@/lib/cn";
  *   Date-grid    — instance of the component set below.
  *
  * Cell states read off "Has Range?=false" (4731:10171):
- *   default        Text "Date", fillStyle "Brand/Solid/Black" → text-brand-black.
+ *   default        Text "Date", fillStyle "Brand/Solid/Black" → text-brand-solid-black.
  *                  Raw fontSize 19 (no named text style; nearest DS token is
  *                  title3/20, font-regular — 1px off, same rounding pagination.tsx
  *                  used for its own unstyled text reads).
  *   selected       A "Color" circle (44×44, cornerRadius 22) behind the digit,
- *                  fillStyle "Semantic/Red/1" → bg-red-1, digit fillStyle
- *                  "Brand/Solid/Red" → text-brand-red. Read exactly as a LIGHT
- *                  red-1 circle + red text — NOT a solid brand-red chip, and
+ *                  fillStyle "Semantic/Red/1" → bg-semantic-red-100, digit fillStyle
+ *                  "Brand/Solid/Red" → text-brand-solid-red. Read exactly as a LIGHT
+ *                  semantic-red-100 circle + red text — NOT a solid brand-solid-red chip, and
  *                  not the foreign #BE1128 either; both fills resolve to named,
  *                  non-remote Styles, so no contamination to flag here.
  *   outside-month  Leading/trailing days keep a placeholder digit (Figma left
@@ -43,7 +43,7 @@ import { cn } from "@/lib/cn";
  *                  cells) but at `opacity: 0` — fully invisible, not merely
  *                  dimmed. Ported as blank, non-interactive cells.
  *
- * "Has Range?=true" (13755:5742) reuses the identical red-1/red-text
+ * "Has Range?=true" (13755:5742) reuses the identical semantic-red-100/red-text
  * "selected" treatment for the two range endpoints, and for every day
  * strictly between them adds a flush "Highlight" rectangle (cornerRadius 0,
  * same Semantic/Red/1 fill, no gap to the neighbouring circle) spanning the
@@ -63,7 +63,7 @@ import { cn } from "@/lib/cn";
  *
  * Weekday-header colour: raw fill rgb(60,60,67) @ 30% opacity, fillStyleId
  * resolves to null (no named Style). Nearest DS token by per-channel distance
- * is Neutral/8 (#384250), applied as `text-neutral-8/30` to preserve the same
+ * is Neutral/8 (#384250), applied as `text-neutral-800/30` to preserve the same
  * translucent treatment rather than freezing one flattened hex.
  *
  * Month/year label (fillStyle "Brand/Solid/Black", fontSize 20 — an exact
@@ -325,23 +325,23 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   return (
     <div
       ref={ref}
-      className={cn("flex w-full max-w-[343px] flex-col gap-16 bg-brand-white", className)}
+      className={cn("flex w-full max-w-[343px] flex-col gap-16 bg-brand-solid-white", className)}
       {...props}
     >
       {/* Header — Figma "Header", 24px tall, space-between. */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-8">
-          <span className="text-title3 font-regular text-brand-black">
+          <span className="text-title3 font-regular text-brand-solid-black">
             Tháng {month.getMonth() + 1} {month.getFullYear()}
           </span>
-          <ChevronIcon width={6} height={11} className="text-brand-red" />
+          <ChevronIcon width={6} height={11} className="text-brand-solid-red" />
         </div>
         <div className="flex items-center gap-6">
           <button
             type="button"
             aria-label="Tháng trước"
             onClick={() => setMonth(addMonths(month, -1))}
-            className="flex size-24 items-center justify-center text-brand-red"
+            className="flex size-24 items-center justify-center text-brand-solid-red"
           >
             <ChevronIcon width={9} height={16} className="-scale-x-100" />
           </button>
@@ -349,7 +349,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
             type="button"
             aria-label="Tháng sau"
             onClick={() => setMonth(addMonths(month, 1))}
-            className="flex size-24 items-center justify-center text-brand-red"
+            className="flex size-24 items-center justify-center text-brand-solid-red"
           >
             <ChevronIcon width={9} height={16} />
           </button>
@@ -362,7 +362,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           {WEEKDAY_LABELS.map((label) => (
             <span
               key={label}
-              className="flex h-18 items-center justify-center text-caption1 font-regular text-neutral-8/30"
+              className="flex h-18 items-center justify-center text-caption1 font-regular text-neutral-800/30"
             >
               {label}
             </span>
@@ -384,7 +384,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
                 {inRangeIdx.length > 0 && (
                   <div
                     aria-hidden
-                    className="bg-red-1"
+                    className="bg-semantic-red-100"
                     style={{ gridColumn: `${bandFrom + 1} / ${bandTo + 2}`, gridRow: 1 }}
                   />
                 )}
@@ -408,11 +408,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
                       onClick={() => handleDayClick(cell, state)}
                       className={cn(
                         "relative z-[1] flex size-44 items-center justify-center rounded-full",
-                        "text-title3 font-regular text-brand-black outline-none",
+                        "text-title3 font-regular text-brand-solid-black outline-none",
                         "data-[state=outside]:invisible data-[state=outside]:pointer-events-none",
-                        "data-[state=in-range]:text-brand-red",
-                        "data-[state=selected]:bg-red-1 data-[state=selected]:text-brand-red",
-                        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-4",
+                        "data-[state=in-range]:text-brand-solid-red",
+                        "data-[state=selected]:bg-semantic-red-100 data-[state=selected]:text-brand-solid-red",
+                        "data-[state=disabled]:cursor-not-allowed data-[state=disabled]:text-neutral-400",
                       )}
                     >
                       {cell.inMonth ? cell.date.getDate() : null}

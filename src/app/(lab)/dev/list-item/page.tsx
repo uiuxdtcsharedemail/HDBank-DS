@@ -13,8 +13,8 @@ export default function ListItemDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">List Item — variants × states</h1>
-      <p className="text-caption1 text-neutral-6">
+      <h1 className="text-title2 font-semibold">List Item</h1>
+      <p className="text-caption1 text-neutral-600">
         &quot;Pressing&quot; is plain CSS <code>:active</code> — click and hold a
         row (or force `:active` in devtools) to see it. Rows below sit inside a
         16px-padded card, mirroring the Figma guideline that the parent List
@@ -23,10 +23,10 @@ export default function ListItemDevPage() {
 
       {/* radio-button — composes the real <Radio> control */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           radio-button — composes &lt;Radio&gt;
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           {(["a", "b", "c"] as const).map((id) => (
             <ListItem
               key={id}
@@ -55,10 +55,10 @@ export default function ListItemDevPage() {
 
       {/* checkbox — composes the real <Checkbox> control */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           checkbox — composes &lt;Checkbox&gt;
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           <ListItem
             variant="checkbox"
             header="Notifications"
@@ -85,10 +85,10 @@ export default function ListItemDevPage() {
 
       {/* switchers — composes the real <Switch> control */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           switchers — composes &lt;Switch&gt;
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           <ListItem
             variant="switchers"
             label="Face ID"
@@ -113,10 +113,10 @@ export default function ListItemDevPage() {
 
       {/* navigation — built-in chevron */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           navigation — built-in chevron
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           <ListItem variant="navigation" label="Personal information" />
           <ListItem
             variant="navigation"
@@ -131,10 +131,10 @@ export default function ListItemDevPage() {
 
       {/* input — two-column label/value row */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           input — label / value / chevron
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           <ListItem
             variant="input"
             label="Amount"
@@ -159,10 +159,10 @@ export default function ListItemDevPage() {
 
       {/* leading icon slot */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Leading icon slot (small 24 / large 40)
         </h2>
-        <div className="rounded-12 bg-neutral-1 px-16">
+        <div className="rounded-12 bg-neutral-100 px-16">
           <ListItem
             variant="navigation"
             label="Small leading icon"

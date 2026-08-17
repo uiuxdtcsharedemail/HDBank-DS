@@ -69,16 +69,16 @@ import { cn } from "@/lib/cn";
  *     literally named "Text / Light / Primary" that resolves `remote: true` —
  *     it is NOT part of this design system (see AGENTS.md "foreign refs" rule),
  *     a copy-paste leak from another file. Its raw colour (#16191c) sits
- *     between neutral-9/neutral-10 and brand-black; mapped here to
- *     `text-brand-black`, the token this DS's every other component (Button,
+ *     between neutral-900/neutral-1000 and brand-solid-black; mapped here to
+ *     `text-brand-solid-black`, the token this DS's every other component (Button,
  *     List Item) actually uses for primary label text — flag for the designer
  *     to swap the bound style in Figma.
  *     The ±1/±2/±3 rows carry NO named style at all (`fillStyle: null`, plain
- *     hex) — #aeaeae → nearest is neutral-5; #c2c2c2 and the edge #d7d7d7 both
- *     read nearest to neutral-4 (a real, if narrow, token gap at that spot in
+ *     hex) — #aeaeae → nearest is neutral-500; #c2c2c2 and the edge #d7d7d7 both
+ *     read nearest to neutral-400 (a real, if narrow, token gap at that spot in
  *     the ramp — not an error).
  *   - The selection band is two 0.5px hairlines (colour ~#cccccc, nearest
- *     neutral-4) bracketing the centre row only — there is no fill/highlight
+ *     neutral-400) bracketing the centre row only — there is no fill/highlight
  *     behind the centre row, just the two rules. Their gap equals the centre
  *     row's own height (~31px), which is why `itemHeight` below is set to 32
  *     (Figma's px, rounded onto this DS's 4px spacing grid per AGENTS.md).
@@ -138,12 +138,12 @@ const TEXT_SIZE_BY_DISTANCE = [
 ] as const;
 
 /** Figma: centre binds a foreign "Text / Light / Primary" style → mapped to this
- *  DS's real primary-text token; ±1 nearest neutral-5; ±2/±3(edge) both nearest neutral-4. */
+ *  DS's real primary-text token; ±1 nearest neutral-500; ±2/±3(edge) both nearest neutral-400. */
 const COLOR_BY_DISTANCE = [
-  "text-brand-black",
-  "text-neutral-5",
-  "text-neutral-4",
-  "text-neutral-4",
+  "text-brand-solid-black",
+  "text-neutral-500",
+  "text-neutral-400",
+  "text-neutral-400",
 ] as const;
 
 function tierClass(distance: number) {
@@ -326,7 +326,7 @@ export const Picker = forwardRef<HTMLDivElement, PickerProps>(function Picker(
           under it. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 border-y border-neutral-4"
+        className="pointer-events-none absolute inset-x-0 border-y border-neutral-400"
         style={{ top: padding, height: itemHeight }}
       />
     </div>

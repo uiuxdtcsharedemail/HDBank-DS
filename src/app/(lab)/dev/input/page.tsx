@@ -8,17 +8,17 @@ export default function InputDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Input — states × variants</h1>
+      <h1 className="text-title2 font-semibold">Input</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Type=text — full :state matrix (uncontrolled, real interaction)
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Click into &quot;Default&quot; and type — watch the label float and
           the border turn orange. Blur it with a value to see &quot;filled&quot;.
         </p>
-        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-1 p-16 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-100 p-16 sm:grid-cols-2">
           <Input label="Default" helperText="Help Text" />
           <Input label="Focus me" helperText="Help Text" autoFocus />
           <Input label="Filled" defaultValue="Input Text" helperText="Help Text" />
@@ -46,10 +46,10 @@ export default function InputDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Required + counter
         </h2>
-        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-1 p-16 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-100 p-16 sm:grid-cols-2">
           <Input label="Full name" required helperText="As shown on your ID" />
           <Input
             label="Bio"
@@ -62,10 +62,10 @@ export default function InputDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Suffix icon (Figma: &quot;Show Icon &gt;&quot;, used as a Dropdown trigger)
         </h2>
-        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-1 p-16 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-100 p-16 sm:grid-cols-2">
           <Input
             label="Select branch"
             defaultValue="Hồ Chí Minh City"
@@ -76,10 +76,10 @@ export default function InputDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Type=phone-number — static prefix, no floating label
         </h2>
-        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-1 p-16 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-24 rounded-12 bg-neutral-100 p-16 sm:grid-cols-2">
           <Input variant="phone-number" placeholder="000 000 000" helperText="Help Text" />
           <Input
             variant="phone-number"
@@ -93,10 +93,10 @@ export default function InputDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Controlled
         </h2>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Input
             label="Controlled value"
             value={controlled}
@@ -107,13 +107,13 @@ export default function InputDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard focus
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to the field below to verify the focus-visible ring.
         </p>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Input label="Focus me with Tab" helperText="Help Text" />
         </div>
       </section>

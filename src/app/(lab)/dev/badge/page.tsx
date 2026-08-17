@@ -17,18 +17,18 @@ const InfoIcon = () => (
 export default function BadgeDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Badge — bold × type</h1>
-      <p className="max-w-[600px] text-caption1 text-neutral-6">
+      <h1 className="text-title2 font-semibold">Badge</h1>
+      <p className="max-w-[600px] text-caption1 text-neutral-600">
         Figma axes: Bold (false/true) × Type (Grey/Green/Yellow/Red/Blue).
         Note the &quot;Yellow&quot; bold variant is actually painted with
         Semantic/Orange/6 in Figma, not Yellow/6 — read verbatim.
       </p>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           bold=false (tint)
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           {VARIANTS.map((v) => (
             <Badge key={v} variant={v} icon={<InfoIcon />}>
               Label
@@ -38,10 +38,10 @@ export default function BadgeDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           bold=true (solid)
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           {VARIANTS.map((v) => (
             <Badge key={v} variant={v} bold icon={<InfoIcon />}>
               Label
@@ -51,10 +51,10 @@ export default function BadgeDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           No icon
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           {VARIANTS.map((v) => (
             <Badge key={v} variant={v}>
               Label

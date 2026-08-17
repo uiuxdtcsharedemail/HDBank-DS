@@ -11,11 +11,9 @@ import { cn } from "@/lib/cn";
 export function LabNavLink({
   href,
   label,
-  note,
 }: {
   href: string;
   label: string;
-  note?: string;
 }) {
   const pathname = usePathname();
   const active = pathname === href;
@@ -25,27 +23,20 @@ export function LabNavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex shrink-0 flex-col gap-2 whitespace-nowrap rounded-8 px-8 py-8 transition-colors",
-        active ? "bg-brand-red/8" : "hover:bg-neutral-2",
+        "shrink-0 whitespace-nowrap rounded-8 px-8 py-8 transition-colors",
+        active ? "bg-brand-solid-red/8" : "hover:bg-neutral-200",
       )}
     >
       <span
         className={cn(
           "text-subheadline",
           active
-            ? "font-semibold text-brand-red"
-            : "font-medium text-neutral-8",
+            ? "font-semibold text-brand-solid-red"
+            : "font-medium text-neutral-800",
         )}
       >
         {label}
       </span>
-      {/* The Figma axes are useful context in the sidebar but would bloat the
-          mobile tab strip into two lines. */}
-      {note ? (
-        <span className="hidden text-caption2 text-neutral-5 md:block">
-          {note}
-        </span>
-      ) : null}
     </Link>
   );
 }

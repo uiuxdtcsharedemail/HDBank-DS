@@ -25,15 +25,13 @@ function ChevronRightIcon() {
 export default function SectionHeaderDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">
-        Section Header — size × usage
-      </h1>
+      <h1 className="text-title2 font-semibold">Section header</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           usage=&quot;default&quot; — title + subtitle
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <SectionHeader
               key={size}
@@ -46,10 +44,10 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           usage=&quot;inverted&quot; — on a coloured background
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-brand-gradient-h p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-brand-gradient-horizontal p-16">
           {SIZES.map((size) => (
             <SectionHeader
               key={size}
@@ -63,10 +61,10 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Title only (no subtitle)
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <SectionHeader key={size} size={size} title={`Heading (${size})`} />
           ))}
@@ -74,10 +72,10 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           action — composed Button (ignored on x-large)
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <SectionHeader
               key={size}
@@ -95,10 +93,10 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           action — chevron-only icon button
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-16">
           {SIZES.map((size) => (
             <SectionHeader
               key={size}
@@ -109,7 +107,7 @@ export default function SectionHeaderDevPage() {
                 <button
                   type="button"
                   aria-label="See all"
-                  className="flex size-32 items-center justify-center text-neutral-6"
+                  className="flex size-32 items-center justify-center text-neutral-600"
                 >
                   <ChevronRightIcon />
                 </button>
@@ -120,16 +118,16 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           icon slot (leading)
         </h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-16">
           <SectionHeader
             size="large"
             title="Term Deposit"
             subtitle="Matures 08/08/2026"
             icon={
-              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-3 text-caption1 font-semibold text-neutral-7">
+              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-300 text-caption1 font-semibold text-neutral-700">
                 TD
               </span>
             }
@@ -138,10 +136,10 @@ export default function SectionHeaderDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Long title — truncation
         </h2>
-        <div className="max-w-[280px] rounded-12 bg-neutral-1 p-16">
+        <div className="max-w-[280px] rounded-12 bg-neutral-100 p-16">
           <SectionHeader
             size="medium"
             title="A very long section heading that should truncate with an ellipsis"

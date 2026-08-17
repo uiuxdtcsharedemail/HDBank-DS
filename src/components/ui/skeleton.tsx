@@ -16,8 +16,8 @@ import { cn } from "@/lib/cn";
  * AGENTS.md / the foreign-Colors-leak note, these are a foreign UI-kit
  * collection leaked via copy-paste, not real DS tokens. Mapped to the nearest
  * local token by hex distance (no exact match exists for either):
- *   Gray/500 #F2F2F4 → `neutral-2` (#F3F4F6, Δ≈5) — used for every fill below.
- *   Gray/600 #E5E5E5 → `neutral-3` (#E5E7EB, Δ≈8) — the img-large icon glyph,
+ *   Gray/500 #F2F2F4 → `neutral-200` (#F3F4F6, Δ≈5) — used for every fill below.
+ *   Gray/600 #E5E5E5 → `neutral-300` (#E5E7EB, Δ≈8) — the img-large icon glyph,
  *     which is NOT reproduced (see below), so this mapping is documented but unused.
  *
  * RADIUS — every primitive reads cornerRadius 0 (flat rectangles) except the
@@ -77,8 +77,8 @@ export function Skeleton({
     <div
       aria-hidden
       className={cn(
-        // Figma: "Gray/500" (remote, contaminated) → nearest local token neutral-2.
-        "animate-pulse bg-neutral-2 motion-reduce:animate-none",
+        // Figma: "Gray/500" (remote, contaminated) → nearest local token neutral-200.
+        "animate-pulse bg-neutral-200 motion-reduce:animate-none",
         circle ? "rounded-full" : RADIUS[radius],
         className,
       )}

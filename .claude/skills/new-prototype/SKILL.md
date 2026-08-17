@@ -1,11 +1,13 @@
 ---
 name: new-prototype
-description: Scaffold a new prototype screen or flow at /p/<slug>, built from the Đi-HDBank design system components, and register it on the gallery. Use when the user wants to build/mock a new screen, flow or prototype to share with stakeholders.
+description: Scaffold a new prototype screen or flow at /p/<slug>, built from the Đi HDBank DS components and recorded in the prototype registry. Use when the user wants to build/mock a new screen, flow or prototype to share with stakeholders.
 ---
 
 # Scaffold a prototype
 
-A prototype is a route at `/p/<slug>` plus one entry in `src/prototypes/registry.ts`. It gets its own shareable Vercel URL; the gallery at `/` lists them all.
+A prototype is a route at `/p/<slug>` plus one metadata entry in
+`src/prototypes/registry.ts`. It gets its own direct, shareable URL. The root
+route remains the Design Tokens homepage.
 
 Read `AGENTS.md` for the token vocabulary and the spacing/palette traps before writing UI.
 
@@ -42,11 +44,14 @@ Add to `PROTOTYPES` in `src/prototypes/registry.ts`:
 }
 ```
 
-Unregistered prototypes are invisible on the gallery even though the URL works.
+The registry preserves prototype metadata even though prototypes are opened by
+their direct URL rather than through a gallery.
 
 ## 4. Verify it renders
 
-Do not hand over a link you have not opened. With the dev server running, load `/p/<slug>`, check it at a phone viewport (`resize_window` preset `mobile`), and confirm the gallery at `/` lists it. `npx tsc --noEmit` clean.
+Do not hand over a link you have not opened. With the dev server running, load
+`/p/<slug>`, check it at a phone viewport (`resize_window` preset `mobile`), and
+confirm `npx tsc --noEmit` is clean.
 
 ## 5. Deploying
 

@@ -83,28 +83,28 @@ const RADIUS: Record<ChipSize, string> = {
 function surfaceClasses(size: ChipSize, onWhiteBg: boolean) {
   const restBorderWidth = isLarge(size) ? "border-[1.5px]" : "border";
   return cn(
-    "bg-brand-white/50",
-    "active:data-[state=default]:bg-neutral-2",
-    "data-[state=selected]:bg-brand-white",
-    "data-[state=disabled]:bg-neutral-2",
+    "bg-brand-solid-white/50",
+    "active:data-[state=default]:bg-neutral-200",
+    "data-[state=selected]:bg-brand-solid-white",
+    "data-[state=disabled]:bg-neutral-200",
     onWhiteBg && [
-      "bg-brand-white",
+      "bg-brand-solid-white",
       restBorderWidth,
-      "border-neutral-3",
-      "data-[state=selected]:border-2 data-[state=selected]:border-brand-red",
+      "border-neutral-300",
+      "data-[state=selected]:border-2 data-[state=selected]:border-brand-solid-red",
     ],
   );
 }
 
 /** Label colour: black by default/pressing, red when selected, Neutral/5 when disabled. */
 const LABEL_TEXT = cn(
-  "text-brand-black",
-  "data-[state=selected]:text-brand-red",
-  "data-[state=disabled]:text-neutral-5",
+  "text-brand-solid-black",
+  "data-[state=selected]:text-brand-solid-red",
+  "data-[state=disabled]:text-neutral-500",
 );
 
 /** Header-txt / Sub-txt are always Neutral/5 — confirmed across every state read. */
-const MUTED_TEXT = "text-neutral-5";
+const MUTED_TEXT = "text-neutral-500";
 
 /**
  * Note: the base is `HTMLAttributes<HTMLElement>` rather than

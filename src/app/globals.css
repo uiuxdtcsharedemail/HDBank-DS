@@ -2,7 +2,7 @@
 @import "../styles/tokens.css";
 
 body {
-  background: var(--color-brand-white);
-  color: var(--color-neutral-10);
+  background: var(--color-brand-solid-white);
+  color: var(--color-neutral-1000);
   font-family: var(--font-sans);
 }

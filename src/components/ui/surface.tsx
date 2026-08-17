@@ -11,8 +11,8 @@ import { cn } from "@/lib/cn";
  * elevation + padding).
  *
  * ⚠️ THIS IS NOT PORTED FROM FIGMA. The Figma library has no generic container
- * component — its "Cards" page is the physical bank-card visual (see `card.tsx`),
- * not a reusable surface. Prototypes need a plain content box constantly
+ * component — its "Cards" page contains product-specific visuals rather than a
+ * reusable surface. Prototypes need a plain content box constantly
  * (sections, grouped rows, sheets' inner blocks), so this is a deliberate,
  * DS-token-only invention added on the designer's request (2026-07). Every value
  * it can express is a real token; it invents no new colours, radii or shadows —
@@ -83,11 +83,11 @@ export const Surface = forwardRef<HTMLElement, SurfaceProps>(function Surface(
     <Tag
       ref={ref}
       className={cn(
-        "bg-brand-white",
+        "bg-brand-solid-white",
         RADIUS[radius],
         PADDING[padding],
         ELEVATION[elevation],
-        bordered && "border border-neutral-3",
+        bordered && "border border-neutral-300",
         className,
       )}
       {...props}

@@ -16,9 +16,9 @@ import { cn } from "@/lib/cn";
  *
  * Neither fill is a linked Figma Style (`fillStyleId` was null on both — raw
  * hex baked into the shape, not a token reference). The track's white is a
- * real DS token already (`brand-white`) so it maps cleanly. The thumb's
+ * real DS token already (`brand-solid-white`) so it maps cleanly. The thumb's
  * #848484 has no exact DS match; nearest neutral by channel distance is
- * `neutral-6` (#6c737f) — flagged here since it was inferred, not read as a
+ * `neutral-600` (#6c737f) — flagged here since it was inferred, not read as a
  * style name.
  *
  * The component only shows a vertical bar (4 wide, tall track) — there is no
@@ -55,16 +55,16 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
           orientation === "both" && "overflow-auto",
           // WebKit / Blink — Figma: track+thumb both 4px thick, cornerRadius 16.
           "[&::-webkit-scrollbar]:w-4 [&::-webkit-scrollbar]:h-4",
-          "[&::-webkit-scrollbar-track]:rounded-16 [&::-webkit-scrollbar-track]:bg-brand-white/50",
-          "[&::-webkit-scrollbar-thumb]:rounded-16 [&::-webkit-scrollbar-thumb]:bg-neutral-6/70",
+          "[&::-webkit-scrollbar-track]:rounded-16 [&::-webkit-scrollbar-track]:bg-brand-solid-white/50",
+          "[&::-webkit-scrollbar-thumb]:rounded-16 [&::-webkit-scrollbar-thumb]:bg-neutral-600/70",
           className,
         )}
         style={{
           // Firefox fallback: thumb then track, same two colours by formula.
           scrollbarWidth: "thin",
           scrollbarColor:
-            "color-mix(in srgb, var(--color-neutral-6) 70%, transparent) " +
-            "color-mix(in srgb, var(--color-brand-white) 50%, transparent)",
+            "color-mix(in srgb, var(--color-neutral-600) 70%, transparent) " +
+            "color-mix(in srgb, var(--color-brand-solid-white) 50%, transparent)",
           ...style,
         }}
         {...props}

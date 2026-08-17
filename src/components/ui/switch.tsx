@@ -42,17 +42,17 @@ import { cn } from "@/lib/cn";
  *   exactly (#34C759 on-track, rgba(120,120,128,0.16) off-track) — this reads as
  *   an Apple system-kit asset pasted in and only partially reskinned to this DS's
  *   tokens:
- *     - on + disabled DOES carry a real style, "Semantic/Green/2" → `green-2`.
+ *     - on + disabled DOES carry a real style, "Semantic/Green/2" → `semantic-green-200`.
  *     - off + disabled DOES carry real styles, "Neutral/3" fill + "Neutral/5"
- *       stroke → `neutral-3` / `neutral-5`.
+ *       stroke → `neutral-300` / `neutral-500`.
  *     - on + enabled and off + enabled are unstyled raw hex tied to no Figma
  *       style at all (not `remote: true` — simply never named). The DESIGNER HAS
- *       RULED (2026-07): use the DS tokens `green-6` / `neutral-4`, following this
+ *       RULED (2026-07): use the DS tokens `semantic-green-600` / `neutral-400`, following this
  *       DS's "brand hue = the ramp's /6 step" convention — NOT Apple's #34C759.
  *       So the switch is intentionally the brand green, not the iOS system green,
  *       and the Figma layers still need reskinning to match this code.
  *   The thumb fill is consistently the named style "Brand/Solid/White" →
- *   `brand-white` across all four states — the one part of this component that
+ *   `brand-solid-white` across all four states — the one part of this component that
  *   IS fully tokenized.
  *   The thumb also carries a two-layer drop shadow (0 3px 1px black/6%,
  *   0 3px 8px black/15%) — Apple's stock iOS switch-knob shadow. It doesn't match
@@ -103,11 +103,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     // that isn't in the design.
     const trackColor = disabled
       ? isChecked
-        ? "bg-green-2" // Figma: Semantic/Green/2 (named style)
-        : "bg-neutral-3" // Figma: Neutral/3 fill, no border (stroke weight 0)
+        ? "bg-semantic-green-200" // Figma: Semantic/Green/2 (named style)
+        : "bg-neutral-300" // Figma: Neutral/3 fill, no border (stroke weight 0)
       : isChecked
-        ? "bg-green-6" // Figma: unstyled raw #34C759 (Apple system green) — mapped to green-6
-        : "bg-neutral-4"; // Figma: unstyled raw rgba(120,120,128,0.16) — mapped to neutral-4
+        ? "bg-semantic-green-600" // Figma: unstyled raw #34C759 (Apple system green) — mapped to semantic-green-600
+        : "bg-neutral-400"; // Figma: unstyled raw rgba(120,120,128,0.16) — mapped to neutral-400
 
     return (
       <span className={cn("relative inline-flex h-32 w-52 shrink-0", className)}>
@@ -140,12 +140,12 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute top-2 left-2 size-28 rounded-full bg-brand-white transition-transform",
+            "pointer-events-none absolute top-2 left-2 size-28 rounded-full bg-brand-solid-white transition-transform",
             "shadow-[0_3px_1px_rgba(0,0,0,0.06),0_3px_8px_rgba(0,0,0,0.15)]",
             isChecked && "translate-x-20",
             // Only the off+enabled state carries this hairline in Figma. Uses an
             // explicit rgba(...) arbitrary value rather than `border-black/[…]`:
-            // this DS has no generic `black` token (only `brand-black`), so that
+            // this DS has no generic `black` token (only `brand-solid-black`), so that
             // utility silently resolves to `currentColor` instead of erroring —
             // exactly the kind of drift AGENTS.md warns a token-only theme should
             // catch at build time, except here it slipped through silently.

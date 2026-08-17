@@ -42,7 +42,7 @@ import { cn } from "@/lib/cn";
  *   - Caret: an ".Input / Cursor" instance toggled by its own "Show?"
  *     boolean override — visible (Brand/Solid/Orange, 2×20, pill) only in
  *     `focus` and `typing`; hidden in `default` and `filled`. Modelled with
- *     the native `caret-orange-6` text-input caret (same approach as
+ *     the native `caret-semantic-orange-600` text-input caret (same approach as
  *     Input) since the browser already only paints a caret while focused —
  *     no extra DOM node needed to reproduce the same on/off behaviour.
  *   - Placeholder / value text style resolves to "Text/Body/Medium" — this
@@ -97,7 +97,7 @@ function CancelIcon({ className }: { className?: string }) {
       <circle cx="10" cy="10" r="10" fill="currentColor" />
       <path
         d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4"
-        stroke="var(--color-brand-white)"
+        stroke="var(--color-brand-solid-white)"
         strokeWidth="1.4"
         strokeLinecap="round"
       />
@@ -167,20 +167,20 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
     // White, 1px stroke Neutral/3. Unchanged by state in the source file.
     const containerColor =
       variant === "outlined"
-        ? "bg-brand-white border border-neutral-3"
-        : "bg-neutral-2 border border-transparent";
+        ? "bg-brand-solid-white border border-neutral-300"
+        : "bg-neutral-200 border border-transparent";
 
     // Figma: typed value is Brand/Solid/Black (typing, filled); placeholder-
     // style text stays Neutral/5 (default, focus). Disabled dims further —
     // not a Figma value, see file doc comment.
     const textColor =
       state === "disabled"
-        ? "text-neutral-4"
+        ? "text-neutral-400"
         : state === "typing" || state === "filled"
-          ? "text-brand-black"
-          : "text-neutral-5";
+          ? "text-brand-solid-black"
+          : "text-neutral-500";
 
-    const iconColor = state === "disabled" ? "text-neutral-4" : "text-neutral-5";
+    const iconColor = state === "disabled" ? "text-neutral-400" : "text-neutral-500";
 
     const handleClear = () => {
       const el = innerRef.current;
@@ -233,17 +233,17 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
           data-state={state}
           className={cn(
             "w-full min-w-0 truncate bg-transparent text-body font-medium outline-none",
-            "placeholder:text-neutral-5",
+            "placeholder:text-neutral-500",
             // Figma draws focus as the caret alone (Brand/Solid/Orange, no
             // ring) — the caret IS the focus affordance, so it must not be
             // left at the browser default. See Input's identical note.
-            "caret-orange-6",
+            "caret-semantic-orange-600",
             // Suppress native WebKit search decorations — the custom clear
             // button below already reproduces Figma's cancel icon.
             "[&::-webkit-search-cancel-button]:appearance-none",
             "[&::-webkit-search-decoration]:appearance-none",
             textColor,
-            "disabled:cursor-not-allowed disabled:placeholder:text-neutral-4",
+            "disabled:cursor-not-allowed disabled:placeholder:text-neutral-400",
             className,
           )}
           {...props}
@@ -257,7 +257,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
             aria-label="Clear search"
             className="shrink-0"
           >
-            <CancelIcon className="size-16 text-neutral-5" />
+            <CancelIcon className="size-16 text-neutral-500" />
           </button>
         )}
       </div>

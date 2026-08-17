@@ -93,8 +93,8 @@ function ItemSwatch({
           className={
             state === "pressing"
               ? variant === "danger"
-                ? "bg-red-1"
-                : "bg-neutral-2"
+                ? "bg-semantic-red-100"
+                : "bg-neutral-200"
               : undefined
           }
         >
@@ -113,13 +113,13 @@ export default function DropdownMenuDevPage() {
       <h1 className="text-title2 font-semibold">Dropdown Menu</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Live demo — trigger + menu, keyboard nav, click-outside/Escape to close
         </h2>
         <DropdownMenu open={liveOpen} onOpenChange={setLiveOpen}>
           <DropdownMenuTrigger
             aria-label="Mở menu"
-            className="flex size-44 items-center justify-center rounded-full bg-neutral-2 text-brand-black hover:bg-neutral-3"
+            className="flex size-44 items-center justify-center rounded-full bg-neutral-200 text-brand-solid-black hover:bg-neutral-300"
           >
             <MoreIcon />
           </DropdownMenuTrigger>
@@ -142,13 +142,13 @@ export default function DropdownMenuDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           States × variants — Item
         </h2>
-        <div className="grid grid-cols-3 gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="grid grid-cols-3 gap-24 rounded-12 bg-neutral-100 p-16">
           {(["enabled", "pressing", "disabled"] as const).map((state) => (
             <div key={state} className="flex flex-col gap-12">
-              <span className="text-caption1 font-medium text-neutral-6 capitalize">
+              <span className="text-caption1 font-medium text-neutral-600 capitalize">
                 {state}
               </span>
               {VARIANTS.map((variant) => (
@@ -160,7 +160,7 @@ export default function DropdownMenuDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Selected (check-mark)
         </h2>
         <DropdownMenu open>
@@ -177,7 +177,7 @@ export default function DropdownMenuDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Accordion item (simplified: inline expand, not overlay)
         </h2>
         <DropdownMenu open>
@@ -204,7 +204,7 @@ export default function DropdownMenuDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Composed menu (Figma “Dropdown Menu” component: Chỉnh sửa / Chia sẻ /
           Xóa)
         </h2>

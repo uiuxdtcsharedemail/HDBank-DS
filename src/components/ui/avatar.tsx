@@ -24,20 +24,20 @@ import { cn } from "@/lib/cn";
  *   Type=Empty  → variant="placeholder": frame has NO fill/stroke at all
  *                 (fillStyleId empty, fills[0].visible=false) — just a
  *                 floating "perm_identity" person-outline icon, 40/64 (62.5%)
- *                 of the frame, coloured Neutral/5 (`text-neutral-5`).
+ *                 of the frame, coloured Neutral/5 (`text-neutral-500`).
  *   Type=User   → variant="photo": circular image fill (cornerRadius 64 on a
  *                 64 frame — always clips to a full circle regardless of
  *                 size), no border.
  *   Type=Bank   → variant="bank": cornerRadius 100 (always a full circle),
  *                 fill invisible (transparent), 1px border in Neutral/3
- *                 (`border-neutral-3`), holding a swappable logo icon
+ *                 (`border-neutral-300`), holding a swappable logo icon
  *                 (44/64 ≈ 68.75% of frame in the Large demo — the demo
  *                 instance is literally an "Abbank" logo swap-instance, i.e.
  *                 this Type is a generic partner-logo slot, not one fixed
  *                 glyph. A neutral placeholder bank icon is the default here;
  *                 pass `icon` for a real logo).
  *   Type=Zodiac → variant="zodiac": circular Semantic/Orange/1 background
- *                 (`bg-orange-1`, read via named fill style — not raw hex),
+ *                 (`bg-semantic-orange-100`, read via named fill style — not raw hex),
  *                 a 1px white ring (Figma's own "Boarder" ellipse, drawn on
  *                 top of the icon instance), full-bleed animal artwork. The
  *                 12 animals (`.Avatar / Type / Zodiac`, node 7045:28317)
@@ -50,7 +50,7 @@ import { cn } from "@/lib/cn";
  *                 explicit product requirement (src → initials → placeholder
  *                 fallback chain) since a photo avatar needs *some* graceful
  *                 non-image fallback and Figma doesn't model one. Styled
- *                 from existing DS tokens only (`bg-neutral-3` / literal
+ *                 from existing DS tokens only (`bg-neutral-300` / literal
  *                 nothing new) — flagged here for the designer to confirm or
  *                 to add an official Initials Type to the Figma component.
  *
@@ -64,7 +64,7 @@ import { cn } from "@/lib/cn";
  * Contamination note: the zodiac library icon's own ring stroke resolves to
  * style "Base/White", `remote: true` — a foreign style, not part of this
  * design system (see AGENTS.md "Foreign refs" note). It is pure white
- * regardless, so it maps cleanly to `brand-white` with no visual change;
+ * regardless, so it maps cleanly to `brand-solid-white` with no visual change;
  * flagged for the designer to purge the remote ref in Figma.
  */
 
@@ -126,14 +126,9 @@ const ZODIAC_EMOJI: Record<ZodiacAnimal, string> = {
 
 function PersonIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.75" />
-      <path
-        d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      {/* Google Material Icons: person_outline */}
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2Zm0 8c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Zm-5.33 4c.73-1.02 2.6-2 5.33-2 2.74 0 4.61.99 5.34 2H6.67Z" />
     </svg>
   );
 }
@@ -143,14 +138,9 @@ function PersonIcon({ className }: { className?: string }) {
  *  Pass `icon` for a real logo. */
 function BankIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M4 10l8-5 8 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3.5 20.5h17"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      {/* Google Material Icons: account_balance */}
+      <path d="M4 10v7h3v-7H4Zm6 0v7h3v-7h-3ZM2 22h19v-3H2v3Zm14-12v7h3v-7h-3ZM11.5 1 2 6v2h19V6l-9.5-5Z" />
     </svg>
   );
 }
@@ -216,9 +206,9 @@ export function Avatar({
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full",
         sizing.box,
-        resolved === "bank" && "border border-neutral-3",
-        resolved === "initials" && "bg-neutral-3",
-        resolved === "zodiac" && "bg-orange-1 border border-brand-white",
+        resolved === "bank" && "border border-neutral-300",
+        resolved === "initials" && "bg-neutral-300",
+        resolved === "zodiac" && "bg-semantic-orange-100 border border-brand-solid-white",
         className,
       )}
       {...a11yProps}
@@ -227,7 +217,7 @@ export function Avatar({
       {resolved === "photo" && src && (
         // Figma: Type=User — IMAGE fill, cornerRadius 64 (always clips to a
         // full circle via the parent's rounded-full + overflow-hidden).
-        // eslint-disable-next-line @next/next/no-img-element -- prototype lab, arbitrary external avatar photo (same precedent as card.tsx)
+        // eslint-disable-next-line @next/next/no-img-element -- prototype lab, arbitrary external avatar photo
         <img
           src={src}
           alt={alt ?? ""}
@@ -237,14 +227,14 @@ export function Avatar({
       )}
 
       {resolved === "initials" && (
-        <span className={cn(sizing.text, "font-semibold text-brand-black uppercase")}>
+        <span className={cn(sizing.text, "font-semibold text-brand-solid-black uppercase")}>
           {initials}
         </span>
       )}
 
-      {resolved === "placeholder" && (icon ?? <PersonIcon className={cn(sizing.icon, "text-neutral-5")} />)}
+      {resolved === "placeholder" && (icon ?? <PersonIcon className={cn(sizing.icon, "text-neutral-500")} />)}
 
-      {resolved === "bank" && (icon ?? <BankIcon className={cn(sizing.bankIcon, "text-neutral-5")} />)}
+      {resolved === "bank" && (icon ?? <BankIcon className={cn(sizing.bankIcon, "text-neutral-500")} />)}
 
       {resolved === "zodiac" && (
         <span className={cn(sizing.emoji, "leading-none")} aria-hidden>

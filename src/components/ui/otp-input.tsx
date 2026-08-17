@@ -55,8 +55,8 @@ import { cn } from "@/lib/cn";
  *     active cursor + Orange border, boxes 2–6 are plain Neutral/4 — i.e.
  *     Figma's error moment is "field cleared, refocused to box 1", not
  *     "boxes turned red". The only red is the hint text below (fill
- *     `Brand/Solid/Red`, which resolved to `#da2128` — this IS brand-red /
- *     red-6, not the foreign `#BE1128` ref seen elsewhere in this file; no
+ *     `Brand/Solid/Red`, which resolved to `#da2128` — this IS brand-solid-red /
+ *     semantic-red-600, not the foreign `#BE1128` ref seen elsewhere in this file; no
  *     remapping was needed here). So `error` here only swaps in the red
  *     hint row + `aria-invalid`; box colouring still follows the value/focus
  *     rules above. Flagged in the port report in case product wants a
@@ -65,7 +65,7 @@ import { cn } from "@/lib/cn";
  * Masking technique is NOT uniform across sizes in the source file itself:
  *   - Usage=large's PIN dot (node 9882:39211) is a real 16×16 Ellipse,
  *     fill Brand/Solid/Black → reproduced here as a `size-16 rounded-full
- *     bg-brand-black` div.
+ *     bg-brand-solid-black` div.
  *   - Usage=small's PIN dot (node 11558:58546) is not a vector at all — it's
  *     a "●" (U+25CF) glyph, Be Vietnam Pro SemiBold, fontSize 14 (=
  *     text-subheadline), fill Brand/Solid/Black → reproduced here verbatim
@@ -85,7 +85,7 @@ import { cn } from "@/lib/cn";
  *
  * Real behaviour (auto-advance, backspace-back, numeric paste) and the
  * cursor affordance are implemented via a real per-box `<input>`, matching
- * Input's own precedent of a native caret (`caret-orange-6`) rather than an
+ * Input's own precedent of a native caret (`caret-semantic-orange-600`) rather than an
  * invented focus ring — no state here draws a ring in Figma either.
  */
 
@@ -131,7 +131,7 @@ export interface OtpInputProps {
   autoFocus?: boolean;
   /** Not modeled anywhere in this Figma component set (no disabled variant
    *  exists on the page) — styled here from Input's own disabled treatment
-   *  (`text-neutral-4`, `cursor-not-allowed`) as the nearest sourced
+   *  (`text-neutral-400`, `cursor-not-allowed`) as the nearest sourced
    *  reference, not invented from nothing, but unverified against this
    *  component specifically. */
   disabled?: boolean;
@@ -249,10 +249,10 @@ function OtpPinField({
           const borderColor = isDone
             ? "border-transparent"
             : isActive
-              ? "border-orange-6"
+              ? "border-semantic-orange-600"
               : hasValue
-                ? "border-brand-black"
-                : "border-neutral-4";
+                ? "border-brand-solid-black"
+                : "border-neutral-400";
 
           return (
             <div
@@ -285,14 +285,14 @@ function OtpPinField({
                 onBlur={() => setFocusedIndex((cur) => (cur === i ? null : cur))}
                 className={cn(
                   "size-full bg-transparent text-center font-semibold outline-none",
-                  "caret-orange-6",
+                  "caret-semantic-orange-600",
                   "disabled:cursor-not-allowed",
                   text,
                   // Masked: hide the real character, the dot overlay below
                   // draws the visible mark instead. Unmasked: the input
                   // itself renders the digit.
-                  mask ? "text-transparent" : "text-brand-black",
-                  disabled && !mask && "text-neutral-4",
+                  mask ? "text-transparent" : "text-brand-solid-black",
+                  disabled && !mask && "text-neutral-400",
                 )}
               />
               {mask && hasValue && (
@@ -304,9 +304,9 @@ function OtpPinField({
                   )}
                 >
                   {dotSize ? (
-                    <span className={cn("rounded-full bg-brand-black", dotSize)} />
+                    <span className={cn("rounded-full bg-brand-solid-black", dotSize)} />
                   ) : (
-                    <span className={cn("font-semibold text-brand-black", dotText)}>●</span>
+                    <span className={cn("font-semibold text-brand-solid-black", dotText)}>●</span>
                   )}
                 </span>
               )}
@@ -319,7 +319,7 @@ function OtpPinField({
           id={hintId}
           role="alert"
           className={cn(
-            "text-caption1 text-red-6",
+            "text-caption1 text-semantic-red-600",
             size === "small" ? "text-left" : "text-center",
           )}
         >

@@ -1,6 +1,5 @@
 /**
- * The prototype index. Adding an entry here is what makes a prototype appear on
- * the gallery at `/` — the route itself lives at `src/app/p/<slug>/page.tsx`.
+ * Prototype metadata for direct routes at `src/app/p/<slug>/page.tsx`.
  *
  * Kept as a hand-edited manifest rather than derived from the filesystem: a
  * prototype needs a human-written title, an audience and a status, and those

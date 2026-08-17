@@ -6,11 +6,11 @@ import { PullToRefresh } from "@/components/ui/pull-to-refresh";
 
 function ListItem({ index }: { index: number }) {
   return (
-    <div className="flex items-center gap-12 rounded-12 bg-neutral-1 p-16">
-      <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-neutral-2 text-caption1 font-semibold text-neutral-7">
+    <div className="flex items-center gap-12 rounded-12 bg-neutral-100 p-16">
+      <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-caption1 font-semibold text-neutral-700">
         {index}
       </span>
-      <span className="text-body text-brand-black">Mục danh sách {index}</span>
+      <span className="text-body text-brand-solid-black">Mục danh sách {index}</span>
     </div>
   );
 }
@@ -32,10 +32,10 @@ export default function PullToRefreshDevPage() {
       <h1 className="text-title2 font-semibold">Pull to Refresh</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Idle vs refreshing
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Figma models only the in-progress moment — one variant, no
           pulling/armed/arrow state. Real drag-gesture physics (pull
           distance, elastic overscroll, release threshold) are not
@@ -48,9 +48,9 @@ export default function PullToRefreshDevPage() {
             {refreshing ? "Refreshing…" : "Simulate pull to refresh"}
           </Button>
         </div>
-        <div className="overflow-hidden rounded-12 border border-neutral-3">
+        <div className="overflow-hidden rounded-12 border border-neutral-300">
           <PullToRefresh refreshing={refreshing}>
-            <div className="flex flex-col gap-8 bg-neutral-1 p-16">
+            <div className="flex flex-col gap-8 bg-neutral-100 p-16">
               {[1, 2, 3, 4].map((i) => (
                 <ListItem key={i} index={i} />
               ))}
@@ -60,38 +60,38 @@ export default function PullToRefreshDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Indicator alone — states side by side
         </h2>
-        <div className="flex flex-wrap gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-24 rounded-12 bg-neutral-100 p-16">
           <div className="flex flex-col items-center gap-8">
-            <div className="w-[390px] overflow-hidden rounded-8 border border-neutral-3">
+            <div className="w-[390px] overflow-hidden rounded-8 border border-neutral-300">
               <PullToRefresh refreshing={false}>
-                <div className="flex h-56 items-center justify-center bg-neutral-2 text-caption1 text-neutral-6">
+                <div className="flex h-56 items-center justify-center bg-neutral-200 text-caption1 text-neutral-600">
                   (content — indicator collapsed)
                 </div>
               </PullToRefresh>
             </div>
-            <span className="text-caption1 text-neutral-6">idle</span>
+            <span className="text-caption1 text-neutral-600">idle</span>
           </div>
           <div className="flex flex-col items-center gap-8">
-            <div className="w-[390px] overflow-hidden rounded-8 border border-neutral-3">
+            <div className="w-[390px] overflow-hidden rounded-8 border border-neutral-300">
               <PullToRefresh refreshing>
-                <div className="flex h-56 items-center justify-center bg-neutral-2 text-caption1 text-neutral-6">
+                <div className="flex h-56 items-center justify-center bg-neutral-200 text-caption1 text-neutral-600">
                   (content)
                 </div>
               </PullToRefresh>
             </div>
-            <span className="text-caption1 text-neutral-6">refreshing</span>
+            <span className="text-caption1 text-neutral-600">refreshing</span>
           </div>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Reduced motion
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           The ring&apos;s spin respects <code>prefers-reduced-motion</code> —
           enable it at the OS level and the ring should stop animating while
           still reading as &quot;active&quot;.

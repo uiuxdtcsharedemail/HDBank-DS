@@ -43,7 +43,7 @@ import { cn } from "@/lib/cn";
  * Every colour/type style below was read off the Figma nodes rather than
  * inferred. The `usage="inverted"` Heading fill resolves to "Foundation/White"
  * — also `remote: true`, i.e. not a real DS style — mapped here to the DS's
- * own `brand-white` token (the same token the Sub-heading fill already uses
+ * own `brand-solid-white` token (the same token the Sub-heading fill already uses
  * correctly in the same component, via style "Brand/Solid/White").
  */
 
@@ -72,23 +72,23 @@ const CONTENT_GAP: Record<SectionHeaderSize, string> = {
  *  rule to extrapolate; x-large keeps Semibold in both usages. */
 const HEADING_STYLE: Record<SectionHeaderSize, Record<SectionHeaderUsage, string>> = {
   "x-large": {
-    default: "text-title2 font-semibold text-brand-black",
-    inverted: "text-title2 font-semibold text-brand-white",
+    default: "text-title2 font-semibold text-brand-solid-black",
+    inverted: "text-title2 font-semibold text-brand-solid-white",
   },
   large: {
-    default: "text-title3 font-semibold text-brand-black",
-    inverted: "text-title3 font-bold text-brand-white",
+    default: "text-title3 font-semibold text-brand-solid-black",
+    inverted: "text-title3 font-bold text-brand-solid-white",
   },
   medium: {
     // Figma's own style name is "Subheadline/Body/Semibold" despite resolving
     // to 16px — the DS's `text-body` scale. Trusted the read metric over the
     // (misleading) style name, per this repo's rule to verify, not infer.
-    default: "text-body font-semibold text-brand-black",
-    inverted: "text-body font-bold text-brand-white",
+    default: "text-body font-semibold text-brand-solid-black",
+    inverted: "text-body font-bold text-brand-solid-white",
   },
   small: {
-    default: "text-subheadline font-semibold text-brand-black",
-    inverted: "text-subheadline font-bold text-brand-white",
+    default: "text-subheadline font-semibold text-brand-solid-black",
+    inverted: "text-subheadline font-bold text-brand-solid-white",
   },
 };
 
@@ -97,20 +97,20 @@ const HEADING_STYLE: Record<SectionHeaderSize, Record<SectionHeaderUsage, string
  *  sizes) — an asymmetry read directly off the node, not inferred. */
 const SUBTITLE_STYLE: Record<SectionHeaderSize, Record<SectionHeaderUsage, string>> = {
   "x-large": {
-    default: "text-subheadline font-regular text-brand-black",
-    inverted: "text-subheadline font-semibold text-brand-white",
+    default: "text-subheadline font-regular text-brand-solid-black",
+    inverted: "text-subheadline font-semibold text-brand-solid-white",
   },
   large: {
-    default: "text-subheadline font-regular text-neutral-6",
-    inverted: "text-subheadline font-semibold text-brand-white",
+    default: "text-subheadline font-regular text-neutral-600",
+    inverted: "text-subheadline font-semibold text-brand-solid-white",
   },
   medium: {
-    default: "text-caption1 font-regular text-neutral-6",
-    inverted: "text-caption1 font-semibold text-brand-white",
+    default: "text-caption1 font-regular text-neutral-600",
+    inverted: "text-caption1 font-semibold text-brand-solid-white",
   },
   small: {
-    default: "text-caption1 font-regular text-neutral-6",
-    inverted: "text-caption1 font-semibold text-brand-white",
+    default: "text-caption1 font-regular text-neutral-600",
+    inverted: "text-caption1 font-semibold text-brand-solid-white",
   },
 };
 

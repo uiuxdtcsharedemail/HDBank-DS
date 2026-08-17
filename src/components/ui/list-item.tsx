@@ -104,11 +104,11 @@ const DROPS_BORDER_WHEN_INACTIVE: Record<ListItemVariant, boolean> = {
 
 /** Sub-txt's rest colour differs by variant even before disabled is considered. */
 const SUB_TEXT_COLOR: Record<ListItemVariant, string> = {
-  "radio-button": "text-neutral-5",
-  checkbox: "text-neutral-5",
-  switchers: "text-neutral-6",
-  navigation: "text-neutral-6",
-  input: "text-neutral-6",
+  "radio-button": "text-neutral-500",
+  checkbox: "text-neutral-500",
+  switchers: "text-neutral-600",
+  navigation: "text-neutral-600",
+  input: "text-neutral-600",
 };
 
 /** Only radio-button/checkbox dim Header-txt and Sub-txt on disabled; see file doc comment. */
@@ -202,12 +202,12 @@ export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
     const isInput = variant === "input";
     const dimsSecondary = SECONDARY_TEXT_DIMS_ON_DISABLED[variant];
 
-    const labelColor = disabled ? "text-neutral-4" : "text-brand-black";
+    const labelColor = disabled ? "text-neutral-400" : "text-brand-solid-black";
     const headerColor =
-      disabled && dimsSecondary ? "text-neutral-4" : "text-neutral-7";
+      disabled && dimsSecondary ? "text-neutral-400" : "text-neutral-700";
     const subTextColor =
-      disabled && dimsSecondary ? "text-neutral-4" : SUB_TEXT_COLOR[variant];
-    const iconColor = disabled ? "text-neutral-4" : "text-neutral-6";
+      disabled && dimsSecondary ? "text-neutral-400" : SUB_TEXT_COLOR[variant];
+    const iconColor = disabled ? "text-neutral-400" : "text-neutral-600";
 
     return (
       <div
@@ -221,10 +221,10 @@ export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
                 "pointer-events-none cursor-not-allowed",
                 DROPS_BORDER_WHEN_INACTIVE[variant]
                   ? "border-transparent"
-                  : "border-neutral-3",
+                  : "border-neutral-300",
               )
             : cn(
-                "cursor-pointer border-neutral-3 active:bg-neutral-2",
+                "cursor-pointer border-neutral-300 active:bg-neutral-200",
                 DROPS_BORDER_WHEN_INACTIVE[variant] && "active:border-transparent",
               ),
           className,
@@ -252,7 +252,7 @@ export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
                 )}
               >
                 {label}
-                {required && <span className="text-brand-red">*</span>}
+                {required && <span className="text-brand-solid-red">*</span>}
               </span>
               {subText && (
                 <span className={cn("text-caption1", subTextColor)}>{subText}</span>
@@ -281,7 +281,7 @@ export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(
               )}
             >
               {label}
-              {required && <span className="text-brand-red">*</span>}
+              {required && <span className="text-brand-solid-red">*</span>}
             </span>
             {subText && (
               <span className={cn("text-caption1", subTextColor)}>{subText}</span>

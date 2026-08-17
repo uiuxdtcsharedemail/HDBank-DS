@@ -59,8 +59,8 @@ export default function PickerDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
       <div className="flex flex-col gap-4">
-        <h1 className="text-title2 font-semibold">Picker — wheel column</h1>
-        <p className="text-caption1 text-neutral-6">
+        <h1 className="text-title2 font-semibold">Pickers</h1>
+        <p className="text-caption1 text-neutral-600">
           Figma&apos;s ❖ Pickers page models the wheel as a native scroll list —
           this port uses real <code>overflow-y-auto</code> + scroll-snap, so it
           responds to mouse wheel, drag, and touch, and is keyboard-operable
@@ -73,10 +73,10 @@ export default function PickerDevPage() {
 
       {/* Single column — mirrors Type=district */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Single column (Figma &quot;Type=district&quot;)
         </h2>
-        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-100 p-16">
           <Picker
             aria-label="Chọn quận"
             options={DISTRICTS}
@@ -84,18 +84,18 @@ export default function PickerDevPage() {
             onChange={setDistrict}
             className="w-[240px]"
           />
-          <p className="text-caption1 text-neutral-6">
-            Selected: <span className="text-brand-black">{district}</span>
+          <p className="text-caption1 text-neutral-600">
+            Selected: <span className="text-brand-solid-black">{district}</span>
           </p>
         </div>
       </section>
 
       {/* Multi-column — Day / Month / Year, mirrors Type=date */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           3-column composition (Figma &quot;Type=date&quot;)
         </h2>
-        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-100 p-16">
           <div className="relative flex w-[300px]">
             <Picker
               aria-label="Ngày"
@@ -119,9 +119,9 @@ export default function PickerDevPage() {
               className="flex-1"
             />
           </div>
-          <p className="text-caption1 text-neutral-6">
+          <p className="text-caption1 text-neutral-600">
             Selected:{" "}
-            <span className="text-brand-black">
+            <span className="text-brand-solid-black">
               {day}/{month}/{year}
             </span>
           </p>
@@ -130,10 +130,10 @@ export default function PickerDevPage() {
 
       {/* Multi-column — Hour / Minute / AM-PM, mirrors Type=iOS Time Picker */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           3-column composition (Figma &quot;Type=iOS Time Picker&quot;)
         </h2>
-        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col items-center gap-8 rounded-12 bg-neutral-100 p-16">
           <div className="relative flex w-[240px]">
             <Picker
               aria-label="Giờ"
@@ -158,9 +158,9 @@ export default function PickerDevPage() {
               className="flex-1"
             />
           </div>
-          <p className="text-caption1 text-neutral-6">
+          <p className="text-caption1 text-neutral-600">
             Selected:{" "}
-            <span className="text-brand-black">
+            <span className="text-brand-solid-black">
               {hour}:{minute} {period}
             </span>
           </p>
@@ -169,12 +169,12 @@ export default function PickerDevPage() {
 
       {/* Row-count / item-height variants */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           visibleRows — 5 vs Figma&apos;s default 7
         </h2>
-        <div className="flex flex-wrap items-start justify-center gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-start justify-center gap-24 rounded-12 bg-neutral-100 p-16">
           <div className="flex flex-col items-center gap-4">
-            <p className="text-caption1 text-neutral-6">visibleRows=7 (default)</p>
+            <p className="text-caption1 text-neutral-600">visibleRows=7 (default)</p>
             <Picker
               aria-label="Quận (7 rows)"
               options={DISTRICTS}
@@ -183,7 +183,7 @@ export default function PickerDevPage() {
             />
           </div>
           <div className="flex flex-col items-center gap-4">
-            <p className="text-caption1 text-neutral-6">visibleRows=5</p>
+            <p className="text-caption1 text-neutral-600">visibleRows=5</p>
             <Picker
               aria-label="Quận (5 rows)"
               options={DISTRICTS}
@@ -199,10 +199,10 @@ export default function PickerDevPage() {
           "Template / Pickers" usage example (node 13935:16659): Header +
           List Item rows + a Picker column + a Button Group footer. */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Composed in a Bottom-sheet (Figma &quot;Template / Pickers&quot;)
         </h2>
-        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap gap-12 rounded-12 bg-neutral-100 p-16">
           <Button onClick={() => setSheetOpen(true)}>Chọn khu vực</Button>
         </div>
         <BottomSheet
@@ -233,15 +233,15 @@ export default function PickerDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard focus
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to the wheel below, then use Arrow Up/Down or Home/End. Figma
           draws no focus treatment for Picker, so this keeps the browser&apos;s
           own default focus ring rather than inventing one.
         </p>
-        <div className="flex justify-center rounded-12 bg-neutral-1 p-16">
+        <div className="flex justify-center rounded-12 bg-neutral-100 p-16">
           <Picker
             aria-label="Focus me"
             options={DISTRICTS}

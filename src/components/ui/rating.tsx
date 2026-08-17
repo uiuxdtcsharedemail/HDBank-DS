@@ -36,7 +36,7 @@ import { cn } from "@/lib/cn";
  *       when inactive — it has an EMPTY fill (invisible), not
  *       `visible: false`. Deliberate no-layout-shift trick: row height never
  *       jumps when a face is (de)selected. Ported the same way
- *       (`text-transparent` → `text-brand-red`), not a conditional render.
+ *       (`text-transparent` → `text-brand-solid-red`), not a conditional render.
  *     - itemSpacing: read as 0px (inactive) → 4px (active) directly off the
  *       two atomic ".Rating / Button" variants — not a uniform gap.
  *
@@ -46,16 +46,16 @@ import { cn } from "@/lib/cn";
  * illustration colours, not design tokens, so they're reproduced as literal
  * hex rather than mapped onto the semantic ramp. Two are worth flagging:
  *   - `#DA2128` (the Type=5 "loved" eyes) is an EXACT match for this DS's
- *     `brand-red` / `red-6` (`#da2128`) — likely not a coincidence, but
+ *     `brand-solid-red` / `semantic-red-600` (`#da2128`) — likely not a coincidence, but
  *     still unbound in the file.
  *   - `#FAA61A` (the bg gradient overlay, every type) is an EXACT match for
- *     `brand-orange` / `orange-6` (`#faa61a`).
- *   - `#FEEDD1` (the bg outline, every type) is one bit off `orange-2`
+ *     `brand-solid-orange` / `semantic-orange-600` (`#faa61a`).
+ *   - `#FEEDD1` (the bg outline, every type) is one bit off `semantic-orange-200`
  *     (`#ffeed1`) — almost certainly the same eyedropped colour, off by
  *     export/rounding noise, not a deliberate second value.
  *   - `#FFC512` (the bg base fill) and `#181818` (all face linework) don't
- *     land on any token in the ramp (closest are `orange-5 #ffbc4b` and
- *     `neutral-10 #111927` respectively, both a visible distance off).
+ *     land on any token in the ramp (closest are `semantic-orange-500 #ffbc4b` and
+ *     `neutral-1000 #111927` respectively, both a visible distance off).
  *   None of the above were changed — flagged for the designer to bind to
  *   real styles in Figma, not silently "corrected" here.
  *
@@ -217,6 +217,9 @@ export interface RatingProps
   labels?: [string, string, string, string, string];
   /** Not a Figma state axis on this page — display-only, no tap interaction. */
   readOnly?: boolean;
+  /** Documentation-only compact view: when a value exists, render only its
+   * active item. Interactive ratings continue to render all five choices. */
+  selectedOnly?: boolean;
   name?: string;
 }
 
@@ -227,6 +230,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     onChange,
     labels = DEFAULT_LABELS,
     readOnly = false,
+    selectedOnly = false,
     name,
     className,
     "aria-label": ariaLabel,
@@ -277,6 +281,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   };
 
   const rovingValue = current ?? VALUES[0];
+  const displayedValues = selectedOnly && current ? [current] : VALUES;
 
   return (
     <div
@@ -291,7 +296,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       className={cn("flex w-full", className)}
       {...props}
     >
-      {VALUES.map((v) => {
+      {displayedValues.map((v) => {
         const checked = current === v;
         return (
           <button
@@ -323,7 +328,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
             <span
               className={cn(
                 "text-caption1 font-medium select-none",
-                checked ? "text-brand-red" : "text-transparent",
+                checked ? "text-brand-solid-red" : "text-transparent",
               )}
             >
               {labels[v - 1]}

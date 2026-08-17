@@ -1,4 +1,8 @@
-# Prototype Lab — Đi-HDBank
+# Đi HDBank DS
+
+Current system version: **2.1.0**. The same value is sourced from
+`package.json`, shown at the bottom of the sidebar and recorded in
+`CHANGELOG.md`.
 
 Deliver UI/UX prototypes to stakeholders as a **web link** instead of a Figma file. Built on the real design system, so a prototype looks like the product rather than like a mockup.
 
@@ -11,18 +15,33 @@ npm run dev          # http://localhost:3000
 
 | Route | What it is | Who opens it |
 |---|---|---|
-| `/` | Prototype gallery | **Stakeholders** — this is the link you share |
-| `/p/<slug>` | One prototype | Stakeholders |
-| `/tokens` | Every design token, rendered | You |
+| `/` | Redirect to the Color token page | Everyone |
+| `/tokens` | Redirect to `/tokens/color` | Everyone |
+| `/tokens/<category>` | Color, Typography, Spacing, Radius or Elevation | Everyone |
+| `/icons` | Icon source and Google Material library link | Everyone |
+| `/patterns/<pattern>` | Pattern guidance pages | Everyone |
 | `/dev/<component>` | One component, all variants × states | You |
 
-`/tokens` and `/dev/*` share a sidebar; `/` deliberately does not — it is the front door for people who do not work on the system.
+`/tokens/*`, `/icons`, `/patterns/*` and `/dev/*` share one sidebar. Foundations,
+Components and Patterns are exclusive collapsible groups, so opening one closes
+the previous group. The root route redirects to `/tokens/color`. Every token
+category has `Cách dùng` and `Code` tabs; the Code tab renders the matching JSON
+definition from `src/tokens/`.
 
 ## The design system
 
 Components are ported from the Figma library **🌈Mobile - DS Đi-HDBank** (team DTC). It is a **mobile** design system — build mobile-first.
 
 Tokens in `src/styles/tokens.css` are generated from that file's Paint/Text/Effect **Styles** (this DS has no Figma Variables). Do not hand-edit them; run `/sync-tokens`.
+The JSON definitions in `src/tokens/` are the documentation representation and
+must be updated in the same change whenever runtime token values change.
+
+Color token v2 names encode intent explicitly: `brand-solid-*`,
+`neutral-100..1000` and `semantic-<hue>-100..1000`. Brand gradients use
+`brand-gradient-horizontal` and `brand-gradient-vertical`.
+
+Icons are standardized on
+[Google Material Symbols & Icons](https://fonts.google.com/icons).
 
 **Two deliberate deviations from stock Tailwind** — read `AGENTS.md` before writing any UI:
 
@@ -36,13 +55,13 @@ These are Claude Code skills — run them in Claude Code, not in a terminal:
 | | |
 |---|---|
 | `/add-component` | Port a component from Figma, verified against the real nodes |
-| `/new-prototype` | Scaffold a screen at `/p/<slug>` and register it on the gallery |
+| `/new-prototype` | Scaffold a shareable screen at `/p/<slug>` |
 | `/sync-tokens` | Regenerate tokens when Figma changes |
 
-Two registries are hand-edited, and something is invisible until it is listed:
+The component registry is hand-edited; a component is invisible from the
+sidebar until it is listed:
 
 - `src/components/registry.ts` — the component sidebar
-- `src/prototypes/registry.ts` — the gallery
 
 ## Verifying a port
 

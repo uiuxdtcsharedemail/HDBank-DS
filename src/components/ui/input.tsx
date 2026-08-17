@@ -103,7 +103,7 @@ function CancelIcon({ className }: { className?: string }) {
       <circle cx="12" cy="12" r="10" fill="currentColor" />
       <path
         d="M8.5 8.5l7 7M15.5 8.5l-7 7"
-        stroke="var(--color-brand-white)"
+        stroke="var(--color-brand-solid-white)"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -246,22 +246,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   const hintColor =
     state === "error" || state === "error-empty"
-      ? "text-red-6"
+      ? "text-semantic-red-600"
       : state === "success"
-        ? "text-green-6"
-        : "text-neutral-5";
+        ? "text-semantic-green-600"
+        : "text-neutral-500";
 
   // Figma: border-bottom colour by state. success/filled/disabled keep the
   // neutral border — only `typing` (Brand/Solid/Orange) and error/error-empty
   // (Semantic/Red/6) change it.
   const borderColor =
     state === "error" || state === "error-empty"
-      ? "border-red-6"
+      ? "border-semantic-red-600"
       : state === "typing"
-        ? "border-orange-6"
-        : "border-neutral-3";
+        ? "border-semantic-orange-600"
+        : "border-neutral-300";
 
-  const valueTextColor = disabled ? "text-neutral-4" : "text-brand-black";
+  const valueTextColor = disabled ? "text-neutral-400" : "text-brand-solid-black";
 
   const handleClear = () => {
     const el = innerRef.current;
@@ -299,14 +299,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             <label
               htmlFor={inputId}
               className={cn(
-                "flex items-center gap-2 text-caption1 text-neutral-5",
+                "flex items-center gap-2 text-caption1 text-neutral-500",
                 !floated && "sr-only",
               )}
             >
               {label}
-              {required && <span className="text-red-6">*</span>}
+              {required && <span className="text-semantic-red-600">*</span>}
               {showCounter && (
-                <span className="ml-auto text-caption1 text-neutral-5">
+                <span className="ml-auto text-caption1 text-neutral-500">
                   {currentValue.length}
                   {maxLength != null ? `/${maxLength}` : ""}
                 </span>
@@ -350,15 +350,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
               aria-describedby={helpNode ? hintId : undefined}
               className={cn(
                 "w-full min-w-0 bg-transparent text-subheadline outline-none",
-                "placeholder:text-neutral-5",
+                "placeholder:text-neutral-500",
                 // Figma draws focus as the caret alone: `:state=focus` keeps the
                 // Neutral/3 bottom border and shows a 2×21 ".Input / Cursor"
                 // filled Brand/Solid/Orange. No ring — so the caret IS the focus
                 // affordance here, which is why it must not be left at the
                 // browser default.
-                "caret-orange-6",
+                "caret-semantic-orange-600",
                 valueTextColor,
-                "disabled:cursor-not-allowed disabled:placeholder:text-neutral-4",
+                "disabled:cursor-not-allowed disabled:placeholder:text-neutral-400",
                 className,
               )}
               {...props}
@@ -372,7 +372,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
                 aria-label="Clear"
                 className="shrink-0"
               >
-                <CancelIcon className="size-16 text-neutral-5" />
+                <CancelIcon className="size-16 text-neutral-500" />
               </button>
             )}
           </div>
@@ -385,8 +385,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             tabIndex={onIconClick ? 0 : -1}
             aria-hidden={!onIconClick || undefined}
             className={cn(
-              "flex size-24 shrink-0 items-center justify-center text-neutral-5",
-              disabled && "text-neutral-4",
+              "flex size-24 shrink-0 items-center justify-center text-neutral-500",
+              disabled && "text-neutral-400",
             )}
           >
             {icon}

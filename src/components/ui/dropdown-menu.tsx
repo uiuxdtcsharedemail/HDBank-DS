@@ -262,7 +262,7 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
         onKeyDown={handleKeyDown}
         className={cn(
           "absolute z-50 flex w-240 flex-col items-start overflow-hidden",
-          "rounded-12 bg-brand-white py-8",
+          "rounded-12 bg-brand-solid-white py-8",
           // Figma binds this to "Shadow/Small", a REMOTE effect style (#ADADAD
           // @40%) from an unsubscribed library that leaked in via copy-paste —
           // it is not part of this design system. Mapped to the DS's own
@@ -296,21 +296,21 @@ export type DropdownMenuItemVariant = "default" | "danger";
 const ITEM_VARIANT: Record<DropdownMenuItemVariant, string> = {
   // Figma: label/icon Brand/Black; pressing fill Neutral/2.
   default: cn(
-    "text-brand-black",
-    "hover:data-[state=enabled]:bg-neutral-2 focus:data-[state=enabled]:bg-neutral-2",
-    "active:data-[state=enabled]:bg-neutral-2",
-    "data-[state=disabled]:text-neutral-4",
+    "text-brand-solid-black",
+    "hover:data-[state=enabled]:bg-neutral-200 focus:data-[state=enabled]:bg-neutral-200",
+    "active:data-[state=enabled]:bg-neutral-200",
+    "data-[state=disabled]:text-neutral-400",
   ),
   // Figma: label/icon Brand/Red. Its pressing fill is bound to "Accent/Red/Red 3"
   // (#ffcbcb) — a REMOTE variable from an unsubscribed "Colors" collection that
   // leaked in via copy-paste, whose palette belongs to a different product
-  // (its Primary is #d30019, not brand-red #da2128). Mapped to red-1, the same
+  // (its Primary is #d30019, not brand-solid-red #da2128). Mapped to semantic-red-100, the same
   // pressing tint Button's tertiary variant uses. Figma to be corrected.
   danger: cn(
-    "text-brand-red",
-    "hover:data-[state=enabled]:bg-red-1 focus:data-[state=enabled]:bg-red-1",
-    "active:data-[state=enabled]:bg-red-1",
-    "data-[state=disabled]:text-red-3",
+    "text-brand-solid-red",
+    "hover:data-[state=enabled]:bg-semantic-red-100 focus:data-[state=enabled]:bg-semantic-red-100",
+    "active:data-[state=enabled]:bg-semantic-red-100",
+    "data-[state=disabled]:text-semantic-red-300",
   ),
 };
 
@@ -394,7 +394,7 @@ export const DropdownMenuItem = forwardRef<HTMLDivElement, DropdownMenuItemProps
             }
           }}
           className={cn(
-            "flex min-h-44 w-full items-center gap-12 border-b border-neutral-3 px-16 py-10",
+            "flex min-h-44 w-full items-center gap-12 border-b border-neutral-300 px-16 py-10",
             "text-body font-regular outline-none",
             disabled ? "cursor-not-allowed" : "cursor-pointer",
             ITEM_VARIANT[variant],

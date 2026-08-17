@@ -1,0 +1,22 @@
+{
+  "$description": "Typography tokens v2 of Đi HDBank DS",
+  "font-family": {
+    "font-family-sans": "Be Vietnam Pro, ui-sans-serif, system-ui, sans-serif"
+  },
+  "scale": {
+    "text-large-title": { "fontSize": "32px", "lineHeight": 1.3, "letterSpacing": "-0.96px" },
+    "text-title2": { "fontSize": "24px", "lineHeight": 1.3, "letterSpacing": "-0.3px" },
+    "text-title3": { "fontSize": "20px", "lineHeight": 1.3, "letterSpacing": "-0.6px" },
+    "text-body": { "fontSize": "16px", "lineHeight": 1.3, "letterSpacing": "-0.2px" },
+    "text-subheadline": { "fontSize": "14px", "lineHeight": 1.3, "letterSpacing": "-0.2px" },
+    "text-caption1": { "fontSize": "12px", "lineHeight": 1.3, "letterSpacing": "-0.1px" },
+    "text-caption2": { "fontSize": "11px", "lineHeight": 1.3, "letterSpacing": "-0.2px" },
+    "text-overline": { "fontSize": "12px", "lineHeight": 1.5, "letterSpacing": "1px" }
+  },
+  "weight": {
+    "font-weight-regular": 400,
+    "font-weight-medium": 500,
+    "font-weight-semibold": 600,
+    "font-weight-bold": 700
+  }
+}

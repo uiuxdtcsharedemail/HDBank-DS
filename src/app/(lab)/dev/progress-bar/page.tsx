@@ -15,13 +15,13 @@ export default function ProgressBarDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Progress bar — default &amp; large</h1>
+      <h1 className="text-title2 font-semibold">Progress bar</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           default (Figma Large=false) — bare bar, no caption
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <ProgressBar value={0} />
           <ProgressBar value={30} />
           <ProgressBar value={70.9} />
@@ -30,10 +30,10 @@ export default function ProgressBarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           default — with label / valueLabel (Figma &quot;Hạn mức&quot; example)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <ProgressBar
             value={70.9}
             label="Hạn mức"
@@ -43,10 +43,10 @@ export default function ProgressBarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           large (Figma Large=true) — card with overlaid caption
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <ProgressBar size="large" value={30} />
           <ProgressBar
             size="large"
@@ -59,10 +59,10 @@ export default function ProgressBarDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Controlled / animating value
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <ProgressBar value={live} label="Đang tải" valueLabel={`${live}%`} />
           <ProgressBar size="large" value={live} label="Đang tải" valueLabel={`${live}%`} />
         </div>

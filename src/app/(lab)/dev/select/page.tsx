@@ -40,10 +40,10 @@ export default function SelectDevPage() {
       <h1 className="text-title2 font-semibold">Select Dropdown</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Default — placeholder / with label / selected
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Select
             options={SIMPLE_OPTIONS}
             value={bank}
@@ -61,18 +61,18 @@ export default function SelectDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Rich options — icon slot, header/label/sub-text, Radio control (Figma
           &quot;Bottom-sheet / Select-source-account&quot; pattern)
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Select
             options={RICH_OPTIONS}
             value={account}
             onChange={setAccount}
             label="Tài khoản trích tiền"
             icon={
-              <span className="flex size-40 items-center justify-center rounded-full bg-orange-6 text-caption1 font-semibold text-brand-white">
+              <span className="flex size-40 items-center justify-center rounded-full bg-semantic-orange-600 text-caption1 font-semibold text-brand-solid-white">
                 HD
               </span>
             }
@@ -81,10 +81,10 @@ export default function SelectDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Disabled
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Select
             options={SIMPLE_OPTIONS}
             value={disabledValue}
@@ -95,10 +95,10 @@ export default function SelectDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Error — not a traced Figma state, this DS&apos;s general convention
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Select
             options={SIMPLE_OPTIONS}
             value={errorValue}
@@ -112,14 +112,14 @@ export default function SelectDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to a trigger, Enter/Space or ↓/↑ to open, arrow keys to move
           between options, Enter/Space to pick, Escape to close.
         </p>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Select options={SIMPLE_OPTIONS} placeholder="Focus me, then press Enter" />
         </div>
       </section>

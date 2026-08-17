@@ -24,13 +24,13 @@ const ChevronRight = () => (
 export default function ButtonDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Button — states × variants</h1>
+      <h1 className="text-title2 font-semibold">Button</h1>
 
       {VARIANTS.map((variant) => {
         const onGradient = variant === "underline-gradient";
         return (
           <section key={variant} className="flex flex-col gap-12">
-            <h2 className="text-subheadline font-semibold text-neutral-7">
+            <h2 className="text-subheadline font-semibold text-neutral-700">
               {variant}
             </h2>
             <div
@@ -56,7 +56,7 @@ export default function ButtonDevPage() {
       })}
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Sizes (primary) — 56 / 48 / 44 / 32
         </h2>
         <div className="flex flex-wrap items-center gap-12">
@@ -69,7 +69,7 @@ export default function ButtonDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           fullWidth
         </h2>
         <Button fullWidth>Tiếp tục</Button>
@@ -81,6 +81,6 @@ export default function ButtonDevPage() {
 function cnRow(onGradient: boolean) {
   return [
     "flex flex-wrap items-center gap-12 rounded-12 p-16",
-    onGradient ? "bg-brand-gradient-h" : "bg-neutral-1",
+    onGradient ? "bg-brand-gradient-horizontal" : "bg-neutral-100",
   ].join(" ");
 }

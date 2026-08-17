@@ -30,7 +30,7 @@ import { cn } from "@/lib/cn";
  *   bold=true  green  → Semantic/Green/6     + Brand/Solid/White text
  *   bold=true  yellow → Semantic/ORANGE/6 (!) + Brand/Solid/Black text — the
  *              "Yellow" bold variant is actually painted with Orange/6, not
- *              Yellow/6 (#FFDD00); likely a contrast fix (true yellow-6 with
+ *              Yellow/6 (#FFDD00); likely a contrast fix (true semantic-yellow-600 with
  *              white/black text at solid fill reads poorly). Read as-is, not
  *              corrected — flag if that seems wrong to the designer.
  *   bold=true  red    → Semantic/Red/6       + Brand/Solid/White text
@@ -56,21 +56,21 @@ import { cn } from "@/lib/cn";
 export type BadgeVariant = "grey" | "green" | "yellow" | "red" | "blue";
 
 const SOLID: Record<BadgeVariant, string> = {
-  grey: "bg-neutral-6 text-brand-white",
-  green: "bg-green-6 text-brand-white",
+  grey: "bg-neutral-600 text-brand-solid-white",
+  green: "bg-semantic-green-600 text-brand-solid-white",
   // Figma's "Yellow" bold variant is painted with Semantic/Orange/6, not
   // Yellow/6 — read verbatim, not corrected. See doc comment above.
-  yellow: "bg-orange-6 text-brand-black",
-  red: "bg-red-6 text-brand-white",
-  blue: "bg-blue-6 text-brand-white",
+  yellow: "bg-semantic-orange-600 text-brand-solid-black",
+  red: "bg-semantic-red-600 text-brand-solid-white",
+  blue: "bg-semantic-blue-600 text-brand-solid-white",
 };
 
 const TINT: Record<BadgeVariant, string> = {
-  grey: "bg-brand-white text-brand-black",
-  green: "bg-green-2 text-green-10",
-  yellow: "bg-yellow-2 text-yellow-10",
-  red: "bg-red-2 text-red-7",
-  blue: "bg-blue-2 text-blue-7",
+  grey: "bg-brand-solid-white text-brand-solid-black",
+  green: "bg-semantic-green-200 text-semantic-green-1000",
+  yellow: "bg-semantic-yellow-200 text-semantic-yellow-1000",
+  red: "bg-semantic-red-200 text-semantic-red-700",
+  blue: "bg-semantic-blue-200 text-semantic-blue-700",
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

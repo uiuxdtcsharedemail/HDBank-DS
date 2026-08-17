@@ -191,7 +191,7 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(func
           // Figma: root itemSpacing 16 + no fill when withBG=false (the panel
           // supplies its own card); root itemSpacing 8 + Neutral/2 fill +
           // cornerRadius 12 + padding 16 when withBG=true (item IS the card).
-          withBG ? "gap-8 rounded-12 bg-neutral-2 p-16" : "gap-16",
+          withBG ? "gap-8 rounded-12 bg-neutral-200 p-16" : "gap-16",
           className,
         )}
         {...props}
@@ -268,18 +268,18 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
               "size-24 shrink-0",
               // Figma: help_outline reads Brand/Solid/Red on the plain variant,
               // Brand/Solid/Black once the item has its own card background.
-              withBG ? "text-brand-black" : "text-brand-red",
+              withBG ? "text-brand-solid-black" : "text-brand-solid-red",
             )}
           >
             {icon}
           </span>
         )}
-        <span className="flex-1 text-subheadline font-regular text-brand-black">
+        <span className="flex-1 text-subheadline font-regular text-brand-solid-black">
           {children}
         </span>
         <ChevronIcon
           className={cn(
-            "size-24 shrink-0 text-neutral-6 transition-transform duration-200",
+            "size-24 shrink-0 text-neutral-600 transition-transform duration-200",
             "group-data-[state=open]:rotate-180",
           )}
         />
@@ -320,11 +320,11 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
             aria-labelledby={triggerId}
             inert={!open}
             className={cn(
-              "text-subheadline font-regular text-brand-black",
+              "text-subheadline font-regular text-brand-solid-black",
               // Figma: the panel is its own Neutral/2 card only in the plain
               // (withBG=false) variant — once the item itself is the card, the
               // text sits directly in the parent's padding with no extra chrome.
-              !withBG && "rounded-12 bg-neutral-2 p-16",
+              !withBG && "rounded-12 bg-neutral-200 p-16",
               className,
             )}
             {...props}

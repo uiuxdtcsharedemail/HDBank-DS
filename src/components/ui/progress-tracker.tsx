@@ -107,52 +107,52 @@ function StepIndicator({ state, index }: { state: StepState; index: number }) {
   // NOTE on colour: every node in this Figma component set is raw hex with no
   // named Style — a foreign palette (done #19875c, current #be1128) that is NOT
   // this DS's ramp. Rather than freeze the nearest hex, the accents are normalised
-  // to the DS's established brand steps: current → red-6 (brand-red, the active
+  // to the DS's established brand steps: current → semantic-red-600 (brand-solid-red, the active
   // accent every other component uses — Button/Checkbox/Radio/Tab/Chip) and done
-  // → green-6 (the /6 brand-hue step, matching Switch's "on"). Figma to be fixed.
+  // → semantic-green-600 (the /6 brand-hue step, matching Switch's "on"). Figma to be fixed.
   if (state === "done") {
     return (
-      <span className="flex size-24 shrink-0 items-center justify-center rounded-full bg-green-6">
-        <CheckIcon className="size-12 text-brand-white" />
+      <span className="flex size-24 shrink-0 items-center justify-center rounded-full bg-semantic-green-600">
+        <CheckIcon className="size-12 text-brand-solid-white" />
       </span>
     );
   }
   if (state === "current") {
-    // Outer ring kept as a lighter red halo (red-4) around the brand-red dot.
+    // Outer ring kept as a lighter red halo (semantic-red-400) around the brand-solid-red dot.
     return (
-      <span className="flex size-24 shrink-0 items-center justify-center rounded-full border-2 border-red-4 bg-brand-white">
-        <span className="flex size-16 items-center justify-center rounded-full bg-red-6 text-caption1 font-bold text-brand-white">
+      <span className="flex size-24 shrink-0 items-center justify-center rounded-full border-2 border-semantic-red-400 bg-brand-solid-white">
+        <span className="flex size-16 items-center justify-center rounded-full bg-semantic-red-600 text-caption1 font-bold text-brand-solid-white">
           {index + 1}
         </span>
       </span>
     );
   }
-  // upcoming — Figma: border rgb(229,229,229), no Style → neutral-3 (near-exact).
+  // upcoming — Figma: border rgb(229,229,229), no Style → neutral-300 (near-exact).
   // Number fill was raw black at 50% opacity (an iOS-style overlay, not a DS
-  // token) → nearest solid DS token is neutral-5.
+  // token) → nearest solid DS token is neutral-500.
   return (
-    <span className="flex size-24 shrink-0 items-center justify-center rounded-full border border-neutral-3 bg-brand-white text-caption1 font-medium text-neutral-5">
+    <span className="flex size-24 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-brand-solid-white text-caption1 font-medium text-neutral-500">
       {index + 1}
     </span>
   );
 }
 
 const LABEL_COLOR = cn(
-  // Figma: done label rgb(153,153,153) / #999 (no Style) → nearest neutral-5.
-  "group-data-[state=done]:text-neutral-5",
-  // Current label matches the indicator — normalised to brand-red (see StepIndicator).
-  "group-data-[state=current]:text-red-6",
-  // Figma: upcoming label rgb(51,51,51) / #333 — an EXACT match to brand-black.
-  "group-data-[state=upcoming]:text-brand-black",
+  // Figma: done label rgb(153,153,153) / #999 (no Style) → nearest neutral-500.
+  "group-data-[state=done]:text-neutral-500",
+  // Current label matches the indicator — normalised to brand-solid-red (see StepIndicator).
+  "group-data-[state=current]:text-semantic-red-600",
+  // Figma: upcoming label rgb(51,51,51) / #333 — an EXACT match to brand-solid-black.
+  "group-data-[state=upcoming]:text-brand-solid-black",
 );
 
-// Figma: "Status" secondary text is rgb(153,153,153) in every state read → neutral-5.
-const DESCRIPTION_COLOR = "text-neutral-5";
+// Figma: "Status" secondary text is rgb(153,153,153) in every state read → neutral-500.
+const DESCRIPTION_COLOR = "text-neutral-500";
 
 const CONNECTOR_COLOR = cn(
-  "group-data-[state=done]:bg-green-6",
-  "group-data-[state=current]:bg-neutral-3",
-  "group-data-[state=upcoming]:bg-neutral-3",
+  "group-data-[state=done]:bg-semantic-green-600",
+  "group-data-[state=current]:bg-neutral-300",
+  "group-data-[state=upcoming]:bg-neutral-300",
 );
 
 export interface ProgressTrackerProps
@@ -192,11 +192,11 @@ export const ProgressTracker = forwardRef<HTMLOListElement, ProgressTrackerProps
                 aria-label={step.label}
                 className={cn(
                   "h-6 flex-1 rounded-full",
-                  // Figma: upcoming fill rgb(242,242,244), no Style → neutral-2.
-                  "data-[state=upcoming]:bg-neutral-2",
-                  // done/current fill normalised to brand-red (see StepIndicator).
-                  "data-[state=done]:bg-red-6",
-                  "data-[state=current]:bg-red-6",
+                  // Figma: upcoming fill rgb(242,242,244), no Style → neutral-200.
+                  "data-[state=upcoming]:bg-neutral-200",
+                  // done/current fill normalised to brand-solid-red (see StepIndicator).
+                  "data-[state=done]:bg-semantic-red-600",
+                  "data-[state=current]:bg-semantic-red-600",
                 )}
               />
             );

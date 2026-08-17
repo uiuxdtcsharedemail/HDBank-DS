@@ -55,32 +55,32 @@ const TOAST_COLOR: Record<
   { container: string; containerBold: string; pill: string; pillBold: string; glyph: string }
 > = {
   success: {
-    container: "bg-green-2",
-    containerBold: "bg-green-6",
-    pill: "bg-green-1",
-    pillBold: "bg-green-5",
-    glyph: "text-green-6",
+    container: "bg-semantic-green-200",
+    containerBold: "bg-semantic-green-600",
+    pill: "bg-semantic-green-100",
+    pillBold: "bg-semantic-green-500",
+    glyph: "text-semantic-green-600",
   },
   warning: {
-    container: "bg-orange-2",
-    containerBold: "bg-orange-6",
-    pill: "bg-orange-1",
-    pillBold: "bg-orange-5",
-    glyph: "text-orange-6",
+    container: "bg-semantic-orange-200",
+    containerBold: "bg-semantic-orange-600",
+    pill: "bg-semantic-orange-100",
+    pillBold: "bg-semantic-orange-500",
+    glyph: "text-semantic-orange-600",
   },
   error: {
-    container: "bg-red-2",
-    containerBold: "bg-red-6",
-    pill: "bg-red-1",
-    pillBold: "bg-red-5",
-    glyph: "text-red-6",
+    container: "bg-semantic-red-200",
+    containerBold: "bg-semantic-red-600",
+    pill: "bg-semantic-red-100",
+    pillBold: "bg-semantic-red-500",
+    glyph: "text-semantic-red-600",
   },
   info: {
-    container: "bg-blue-2",
-    containerBold: "bg-blue-6",
-    pill: "bg-blue-1",
-    pillBold: "bg-blue-5",
-    glyph: "text-blue-6",
+    container: "bg-semantic-blue-200",
+    containerBold: "bg-semantic-blue-600",
+    pill: "bg-semantic-blue-100",
+    pillBold: "bg-semantic-blue-500",
+    glyph: "text-semantic-blue-600",
   },
 };
 
@@ -195,12 +195,12 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
           bold ? colors.pillBold : colors.pill,
         )}
       >
-        <Glyph className={cn("size-20", bold ? "text-brand-black" : colors.glyph)} />
+        <Glyph className={cn("size-20", bold ? "text-brand-solid-black" : colors.glyph)} />
       </span>
       <span
         className={cn(
           "min-w-0 flex-1 text-subheadline font-regular",
-          bold ? "text-brand-white" : "text-brand-black",
+          bold ? "text-brand-solid-white" : "text-brand-solid-black",
         )}
       >
         {children}

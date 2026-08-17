@@ -30,10 +30,8 @@ const PlusIcon = () => (
 export default function TagDevPage() {
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">
-        Tag — &quot;New tag&quot; false × true
-      </h1>
-      <p className="max-w-[600px] text-caption1 text-neutral-6">
+      <h1 className="text-title2 font-semibold">Tags</h1>
+      <p className="max-w-[600px] text-caption1 text-neutral-600">
         This component set has only one axis (&quot;New tag&quot;: false/true)
         — not a colour-by-semantic label. See <code>Badge</code> for that.
         &quot;default&quot; is a removable existing-tag pill; &quot;new&quot;
@@ -41,10 +39,10 @@ export default function TagDevPage() {
       </p>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           variant=default (New tag=false)
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           <Tag icon={<TagIcon />}>Tag 1</Tag>
           <Tag>No icon</Tag>
           <RemovableDemo />
@@ -52,10 +50,10 @@ export default function TagDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           variant=new (New tag=true)
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           <Tag variant="new" icon={<PlusIcon />} onClick={() => alert("add tag")}>
             New Tag
           </Tag>
@@ -64,10 +62,10 @@ export default function TagDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Both together (typical usage: tag list + add trigger)
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-16">
           <Tag icon={<TagIcon />}>Hóa đơn</Tag>
           <Tag icon={<TagIcon />}>Cá nhân</Tag>
           <Tag variant="new" icon={<PlusIcon />}>
@@ -94,7 +92,7 @@ function RemovableDemo() {
         </Tag>
       ))}
       {tags.length === 0 && (
-        <span className="text-caption1 text-neutral-6">
+        <span className="text-caption1 text-neutral-600">
           All tags removed — reload to reset.
         </span>
       )}

@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - paragraph [ref=e4]: DESIGN SYSTEM
+      - heading "Đi HDBank DS" [level=1] [ref=e5]
+      - paragraph [ref=e6]: Prototype dựng bằng design system thật. Mỗi bản có link riêng để gửi thẳng cho stakeholder — không cần tài khoản Figma.
+    - generic [ref=e7]:
+      - paragraph [ref=e8]: Chưa có prototype nào.
+      - paragraph [ref=e9]:
+        - text: Chạy
+        - code [ref=e10]: /new-prototype
+        - text: để tạo bản đầu tiên.
+    - generic [ref=e11]:
+      - link "Design tokens" [ref=e12] [cursor=pointer]:
+        - /url: /tokens
+      - link "Component dev" [ref=e13] [cursor=pointer]:
+        - /url: /dev/button
+  - alert [ref=e14]

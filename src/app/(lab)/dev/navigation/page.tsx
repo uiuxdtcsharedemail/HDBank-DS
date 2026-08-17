@@ -92,7 +92,7 @@ function AccountIcon({ className }: { className?: string }) {
  *  to the bottom of a phone-width viewport, not a full-width web bar. */
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative mx-auto h-[600px] w-[390px] overflow-hidden rounded-24 border border-neutral-3 bg-neutral-1 shadow-2">
+    <div className="relative mx-auto h-[600px] w-[390px] overflow-hidden rounded-24 border border-neutral-300 bg-neutral-100 shadow-2">
       {children}
     </div>
   );
@@ -111,15 +111,15 @@ export default function NavigationDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Navigation — Header bar & Bottom nav</h1>
+      <h1 className="text-title2 font-semibold">Navigation</h1>
 
       {/* ---------------- HeaderBar ---------------- */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           HeaderBar — variant × white
         </h2>
 
-        <div className="flex flex-col gap-1 overflow-hidden rounded-12 border border-neutral-3">
+        <div className="flex flex-col gap-1 overflow-hidden rounded-12 border border-neutral-300">
           <HeaderBar
             variant="default"
             title="Chi tiết giao dịch"
@@ -139,7 +139,7 @@ export default function NavigationDevPage() {
             title="Xin chào, Minh"
             description="Khách hàng thân thiết"
             avatar={
-              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-3 text-body font-semibold text-brand-black">
+              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-300 text-body font-semibold text-brand-solid-black">
                 M
               </span>
             }
@@ -149,7 +149,7 @@ export default function NavigationDevPage() {
             variant="avatar-two-actions"
             title="Xin chào, Minh"
             avatar={
-              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-3 text-body font-semibold text-brand-black">
+              <span className="flex size-40 items-center justify-center rounded-full bg-neutral-300 text-body font-semibold text-brand-solid-black">
                 M
               </span>
             }
@@ -160,29 +160,29 @@ export default function NavigationDevPage() {
           <HeaderBar variant="progress" onBack={() => {}} progress={{ current: 2, total: 6 }} />
         </div>
 
-        <h3 className="text-caption1 font-semibold text-neutral-6">white = true (over imagery)</h3>
-        <div className="rounded-12 bg-brand-gradient-h p-1">
+        <h3 className="text-caption1 font-semibold text-neutral-600">white = true (over imagery)</h3>
+        <div className="rounded-12 bg-brand-gradient-horizontal p-1">
           <HeaderBar
             variant="default"
             white
             title="Ưu đãi mùa hè"
             description="Đến 31/08"
             onBack={() => {}}
-            primaryAction={<SupportIcon className="size-24 text-brand-white" />}
+            primaryAction={<SupportIcon className="size-24 text-brand-solid-white" />}
           />
         </div>
       </section>
 
       {/* ---------------- NavigationBar / Item ---------------- */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           NavigationBar — 5 items, one selected, one with badge
         </h2>
 
         <PhoneFrame>
           <div className="flex h-full flex-col">
             <HeaderBar variant="default" title="Trang chủ" />
-            <div className="flex-1 p-16 text-caption1 text-neutral-6">
+            <div className="flex-1 p-16 text-caption1 text-neutral-600">
               Screen content goes here — the nav bar below sits fixed at the
               bottom of the phone frame.
             </div>
@@ -204,10 +204,10 @@ export default function NavigationDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           NavigationItem — states, isolated
         </h2>
-        <div className="flex max-w-390 border-t border-neutral-3 bg-brand-white">
+        <div className="flex max-w-390 border-t border-neutral-300 bg-brand-solid-white">
           <NavigationItem icon={<HomeIcon />} label="Default" />
           <NavigationItem icon={<HomeIcon />} label="Selected" active />
           <NavigationItem icon={<OfferIcon />} label="With badge" badge="Sắp ra mắt" />

@@ -50,37 +50,37 @@ const SIZE: Record<ButtonSize, string> = {
 const VARIANT: Record<ButtonVariant, string> = {
   // Gradient background, with #000 15% laid over it while pressed or loading.
   primary: cn(
-    "bg-brand-gradient-h text-brand-white",
+    "bg-brand-gradient-horizontal text-brand-solid-white",
     "after:absolute after:inset-0 after:rounded-full after:bg-press-overlay",
     "after:opacity-0 after:transition-opacity",
     "active:data-[state=enabled]:after:opacity-100",
     "data-[state=loading]:after:opacity-100",
-    "data-[state=disabled]:bg-none data-[state=disabled]:bg-neutral-4",
-    "data-[state=disabled]:text-neutral-5",
+    "data-[state=disabled]:bg-none data-[state=disabled]:bg-neutral-400",
+    "data-[state=disabled]:text-neutral-500",
   ),
   // Pressed swaps fill Neutral/2 → Neutral/3; disabled drops the border entirely.
   secondary: cn(
-    "bg-neutral-2 border border-neutral-3 text-brand-black",
-    "active:data-[state=enabled]:bg-neutral-3",
-    "data-[state=disabled]:bg-neutral-4 data-[state=disabled]:border-transparent",
-    "data-[state=disabled]:text-neutral-5",
+    "bg-neutral-200 border border-neutral-300 text-brand-solid-black",
+    "active:data-[state=enabled]:bg-neutral-300",
+    "data-[state=disabled]:bg-neutral-400 data-[state=disabled]:border-transparent",
+    "data-[state=disabled]:text-neutral-500",
   ),
   // Pressed tints the fill Red/1 and keeps the red border.
   tertiary: cn(
-    "bg-brand-white border border-brand-red text-brand-red",
-    "active:data-[state=enabled]:bg-red-1",
-    "data-[state=disabled]:bg-neutral-3 data-[state=disabled]:border-neutral-4",
-    "data-[state=disabled]:text-neutral-5",
+    "bg-brand-solid-white border border-brand-solid-red text-brand-solid-red",
+    "active:data-[state=enabled]:bg-semantic-red-100",
+    "data-[state=disabled]:bg-neutral-300 data-[state=disabled]:border-neutral-400",
+    "data-[state=disabled]:text-neutral-500",
   ),
   "underline-white": cn(
-    "text-brand-red",
-    "active:data-[state=enabled]:bg-neutral-2/50",
-    "data-[state=disabled]:text-red-3",
+    "text-brand-solid-red",
+    "active:data-[state=enabled]:bg-neutral-200/50",
+    "data-[state=disabled]:text-semantic-red-300",
   ),
   "underline-gradient": cn(
-    "text-brand-white",
-    "active:data-[state=enabled]:bg-neutral-2/20",
-    "data-[state=disabled]:text-neutral-4",
+    "text-brand-solid-white",
+    "active:data-[state=enabled]:bg-neutral-200/20",
+    "data-[state=disabled]:text-neutral-400",
   ),
 };
 

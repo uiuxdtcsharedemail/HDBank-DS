@@ -50,7 +50,7 @@ import { Button } from "./button";
  * Confirmed foreign ref: the Description text's fillStyleId resolves to a
  * style literally named "Black" with `remote: true` — not a style local to
  * this file. Its computed value (#333333) is identical to `Brand/Solid/Black`
- * / `brand-black`, so it maps to `text-brand-black` here; flagged for the
+ * / `brand-solid-black`, so it maps to `text-brand-solid-black` here; flagged for the
  * designer to swap to the local style in Figma.
  */
 
@@ -60,12 +60,12 @@ const CALLOUT_COLOR: Record<
   CalloutVariant,
   { tint: string; pill: string; glyph: string }
 > = {
-  success: { tint: "bg-green-1", pill: "bg-green-1", glyph: "text-green-6" },
-  error: { tint: "bg-red-1", pill: "bg-red-1", glyph: "text-red-6" },
+  success: { tint: "bg-semantic-green-100", pill: "bg-semantic-green-100", glyph: "text-semantic-green-600" },
+  error: { tint: "bg-semantic-red-100", pill: "bg-semantic-red-100", glyph: "text-semantic-red-600" },
   // Figma names this hue "yellow" on the nested icon instance, but every
   // fill it resolves to is Semantic/Orange — see doc comment above.
-  warning: { tint: "bg-orange-1", pill: "bg-orange-1", glyph: "text-orange-6" },
-  info: { tint: "bg-blue-1", pill: "bg-blue-1", glyph: "text-blue-6" },
+  warning: { tint: "bg-semantic-orange-100", pill: "bg-semantic-orange-100", glyph: "text-semantic-orange-600" },
+  info: { tint: "bg-semantic-blue-100", pill: "bg-semantic-blue-100", glyph: "text-semantic-blue-600" },
 };
 
 /** Redrawn from Figma's "Core Solid / 24 / …" vectors — see Toast for the
@@ -159,7 +159,7 @@ export function Callout({
       role={resolvedRole}
       className={cn(
         "flex w-full items-start gap-8 rounded-16 py-12 px-16",
-        tinted ? colors.tint : "bg-brand-white",
+        tinted ? colors.tint : "bg-brand-solid-white",
         className,
       )}
       {...props}
@@ -175,7 +175,7 @@ export function Callout({
         </span>
       </span>
       <span className="flex min-h-32 min-w-0 flex-1 items-center gap-8">
-        <span className="min-w-0 flex-1 text-caption1 font-regular text-brand-black">
+        <span className="min-w-0 flex-1 text-caption1 font-regular text-brand-solid-black">
           {children}
         </span>
         {actionLabel != null && (

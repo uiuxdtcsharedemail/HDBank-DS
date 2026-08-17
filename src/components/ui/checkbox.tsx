@@ -65,16 +65,16 @@ const SIZE: Record<
  * disabled combination. See the box's base classes.
  */
 const BOX_STATUS: Record<CheckboxStatus, string> = {
-  unchecked: "bg-brand-white border-neutral-5",
-  checked: "bg-brand-red border-brand-red",
-  indeterminate: "bg-brand-red border-brand-red",
+  unchecked: "bg-brand-solid-white border-neutral-500",
+  checked: "bg-brand-solid-red border-brand-solid-red",
+  indeterminate: "bg-brand-solid-red border-brand-solid-red",
 };
 
 /** Disabled overrides fill/stroke the same way for every Status. */
-const BOX_DISABLED = "bg-neutral-2 border-neutral-4";
+const BOX_DISABLED = "bg-neutral-200 border-neutral-400";
 
 /** Check/minus glyph colour: white when enabled, Neutral/4 when disabled. */
-const ICON_COLOR = { enabled: "text-brand-white", disabled: "text-neutral-4" };
+const ICON_COLOR = { enabled: "text-brand-solid-white", disabled: "text-neutral-400" };
 
 function CheckIcon({ className }: { className?: string }) {
   return (
@@ -201,7 +201,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           </span>
         </span>
         {showLabel && (
-          <span className={cn(sizing.text, "font-regular text-brand-black")}>
+          <span className={cn(sizing.text, "font-regular text-brand-solid-black")}>
             {label}
           </span>
         )}

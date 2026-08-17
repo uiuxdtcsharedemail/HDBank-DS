@@ -12,13 +12,13 @@ export default function PaginationDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">Pagination — numbered × compact</h1>
+      <h1 className="text-title2 font-semibold">Pagination</h1>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           numbered, expanded — matches the read Figma example (page 2 of 10)
         </h2>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="numbered"
             page={expandedPage}
@@ -26,15 +26,15 @@ export default function PaginationDevPage() {
             totalResults={186}
             onPageChange={setExpandedPage}
           />
-          <p className="text-caption1 text-neutral-6">Current page: {expandedPage}</p>
+          <p className="text-caption1 text-neutral-600">Current page: {expandedPage}</p>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           numbered, expanded — current page in the middle (leading + trailing ellipsis)
         </h2>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="numbered"
             page={middlePage}
@@ -42,15 +42,15 @@ export default function PaginationDevPage() {
             totalResults={224}
             onPageChange={setMiddlePage}
           />
-          <p className="text-caption1 text-neutral-6">Current page: {middlePage}</p>
+          <p className="text-caption1 text-neutral-600">Current page: {middlePage}</p>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           numbered, expanded — boundary states (prev/next disabled)
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="numbered"
             page={1}
@@ -69,10 +69,10 @@ export default function PaginationDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           numbered, collapsed — Figma &quot;Expand=false&quot;
         </h2>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="numbered"
             expanded={false}
@@ -81,15 +81,15 @@ export default function PaginationDevPage() {
             totalResults={186}
             onPageChange={setCollapsedPage}
           />
-          <p className="text-caption1 text-neutral-6">Current page: {collapsedPage}</p>
+          <p className="text-caption1 text-neutral-600">Current page: {collapsedPage}</p>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           compact — Figma &quot;page=true&quot;, page-size dropdown + « ‹ n/N › »
         </h2>
-        <div className="flex flex-col gap-8 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-8 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="compact"
             page={compactPage}
@@ -98,17 +98,17 @@ export default function PaginationDevPage() {
             onPageChange={setCompactPage}
             onPageSizeChange={setPageSize}
           />
-          <p className="text-caption1 text-neutral-6">
+          <p className="text-caption1 text-neutral-600">
             Page {compactPage} of 12 · {pageSize} / trang
           </p>
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           compact — boundary states (first/prev vs next/last disabled)
         </h2>
-        <div className="flex flex-col gap-16 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-col gap-16 rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="compact"
             page={1}
@@ -129,10 +129,10 @@ export default function PaginationDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           numbered — single page (no controls to disable into)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Pagination
             variant="numbered"
             page={1}

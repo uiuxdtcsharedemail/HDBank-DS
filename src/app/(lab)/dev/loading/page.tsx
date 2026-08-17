@@ -11,24 +11,24 @@ export default function LoadingDevPage() {
 
       {/* ---- Spinner ------------------------------------------------- */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
-          Spinner — sizes (Figma: only 48 carries brand-red; 32/24/20/16 read Neutral/5)
+        <h2 className="text-subheadline font-semibold text-neutral-700">
+          Spinner — sizes (Figma: only 48 carries brand-solid-red; 32/24/20/16 read Neutral/5)
         </h2>
-        <div className="flex flex-wrap items-end gap-32 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-end gap-32 rounded-12 bg-neutral-100 p-16">
           {SPINNER_SIZES.map((size) => (
             <div key={size} className="flex flex-col items-center gap-8">
               <Spinner size={size} />
-              <span className="text-caption2 text-neutral-6">{size}px</span>
+              <span className="text-caption2 text-neutral-600">{size}px</span>
             </div>
           ))}
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Spinner — on a dark / brand surface
         </h2>
-        <div className="flex items-center justify-center gap-32 rounded-12 bg-brand-black p-24">
+        <div className="flex items-center justify-center gap-32 rounded-12 bg-brand-solid-black p-24">
           <Spinner size="48" />
           <Spinner size="24" />
         </div>
@@ -36,10 +36,10 @@ export default function LoadingDevPage() {
 
       {/* ---- Skeleton primitives --------------------------------------- */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Skeleton — primitives (circle, line, rect)
         </h2>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-16">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-16">
           <Skeleton circle width={32} />
           <Skeleton circle width={48} />
           <Skeleton width={160} height={12} />
@@ -48,20 +48,20 @@ export default function LoadingDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Skeleton — multiline text block (Figma: 2 full lines + 76% final line, gap 16)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <SkeletonText className="max-w-[342px]" />
         </div>
       </section>
 
       {/* ---- Composed skeleton screen (Figma "Skeleton 1") ------------- */}
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Composed — list row skeleton (Figma &quot;Skeleton 1&quot;)
         </h2>
-        <div className="rounded-12 bg-neutral-1 p-16">
+        <div className="rounded-12 bg-neutral-100 p-16">
           <Surface
             radius="16"
             padding="16"
@@ -78,12 +78,12 @@ export default function LoadingDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Reduced motion
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Both components disable their animation under
-          <code className="mx-4 rounded-4 bg-neutral-2 px-4 py-2">
+          <code className="mx-4 rounded-4 bg-neutral-200 px-4 py-2">
             prefers-reduced-motion: reduce
           </code>
           — toggle it in your OS/browser settings to verify.

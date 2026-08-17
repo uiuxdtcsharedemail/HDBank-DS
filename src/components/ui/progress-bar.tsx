@@ -28,18 +28,18 @@ import { cn } from "@/lib/cn";
  *     half the height, i.e. a true pill → `rounded-full`). Style "BG/Gray
  *     Medium" — `remote: true` (a foreign style, not one of this DS's named
  *     Styles), but its raw fill rgb(229,231,235) is an EXACT hex match to
- *     `--color-neutral-3` (#e5e7eb).
+ *     `--color-neutral-300` (#e5e7eb).
  *   - `default` fill ("Progress Bar" rect, 7416:77395): style "BG Gradient/
  *     Action" — `remote: true`, but its 5 gradient stops are pixel-identical
- *     to this DS's own `bg-brand-gradient-h` token (#da2128 0%→50%, #f9a61c
+ *     to this DS's own `bg-brand-gradient-horizontal` token (#da2128 0%→50%, #f9a61c
  *     75%, #f9c016 85%, ~#ffdd00 100%). No normalisation judgment call
  *     needed here — it already IS this design system's brand gradient,
  *     merely parented under a foreign style name in Figma.
  *   - `large` container (Large=true root, 7416:86303): h32, cornerRadius 8.
  *     Style "BG/Gray Light" — `remote: true`, raw rgb(243,244,246) is an
- *     EXACT match to `--color-neutral-2` (#f3f4f6). Border: style "Stroke/
+ *     EXACT match to `--color-neutral-200` (#f3f4f6). Border: style "Stroke/
  *     Dark O - Low" — `remote: true`, solid black at 5% opacity →
- *     `border-brand-black/5` (never bare `black` — it does not exist in this
+ *     `border-brand-solid-black/5` (never bare `black` — it does not exist in this
  *     reset theme, see AGENTS.md).
  *   - `large` fill ("Active" rect, 7416:86295, `layoutPositioning: ABSOLUTE`
  *     so it ignores the root's own padding and bleeds full-height, clipped
@@ -47,7 +47,7 @@ import { cn } from "@/lib/cn";
  *     `remote: true`. Its raw 2-stop gradient (~#F07676 → ~#FABA5C) is NOT a
  *     pixel match to any existing DS token — a genuinely different, lighter
  *     foreign gradient, with a second SOLID white-40%-opacity fill layered
- *     on top (a glossy sheen). Normalised to the SAME `bg-brand-gradient-h`
+ *     on top (a glossy sheen). Normalised to the SAME `bg-brand-gradient-horizontal`
  *     token used by the default size, matching this component's own other
  *     variant (and Slider / Progress tracker / Pagination elsewhere in this
  *     port, per that convention). The white/40 sheen is kept as a real,
@@ -55,8 +55,8 @@ import { cn } from "@/lib/cn";
  *     normalisation. Flagged for the designer to wire up a real Style.
  *   - Text: "Text Black/Primary" (opacity 1, raw ~rgb(12,12,14)) and "Text
  *     Black/Secondary" (opacity 0.6, same raw color) — both `remote: true`.
- *     Normalised to `text-brand-black` / `text-brand-black/60` — this
- *     library's own primary-text convention is brand-black (#333333), "not
+ *     Normalised to `text-brand-solid-black` / `text-brand-solid-black/60` — this
+ *     library's own primary-text convention is brand-solid-black (#333333), "not
  *     pure black" (AGENTS.md), so the foreign near-pure-black raw value is
  *     not preserved.
  */
@@ -98,7 +98,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           aria-valuemax={100}
           className={cn(
             "relative h-32 w-full overflow-hidden rounded-8",
-            "border border-brand-black/5 bg-neutral-2",
+            "border border-brand-solid-black/5 bg-neutral-200",
             className,
           )}
           {...props}
@@ -106,23 +106,23 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           <div
             aria-hidden
             className={cn(
-              "absolute inset-y-0 left-0 overflow-hidden bg-brand-gradient-h",
+              "absolute inset-y-0 left-0 overflow-hidden bg-brand-gradient-horizontal",
               FILL_TRANSITION,
             )}
             style={{ width: `${clamped}%` }}
           >
             {/* Figma's second "BG/liner" fill layer: solid white, 40% opacity. */}
-            <div className="absolute inset-0 bg-brand-white/40" />
+            <div className="absolute inset-0 bg-brand-solid-white/40" />
           </div>
           {hasCaption && (
             <div className="relative z-10 flex h-full items-center justify-between gap-8 px-8">
               {label != null && (
-                <span className="truncate text-caption1 font-semibold text-brand-black/60">
+                <span className="truncate text-caption1 font-semibold text-brand-solid-black/60">
                   {label}
                 </span>
               )}
               {valueLabel != null && (
-                <span className="shrink-0 text-body font-semibold text-brand-black">
+                <span className="shrink-0 text-body font-semibold text-brand-solid-black">
                   {valueLabel}
                 </span>
               )}
@@ -146,20 +146,20 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         {hasCaption && (
           <div className="flex items-center justify-between gap-8">
             {label != null && (
-              <span className="text-subheadline font-regular text-brand-black/60">
+              <span className="text-subheadline font-regular text-brand-solid-black/60">
                 {label}
               </span>
             )}
             {valueLabel != null && (
-              <span className="shrink-0 text-subheadline font-regular text-brand-black">
+              <span className="shrink-0 text-subheadline font-regular text-brand-solid-black">
                 {valueLabel}
               </span>
             )}
           </div>
         )}
-        <div aria-hidden className="h-4 w-full overflow-hidden rounded-full bg-neutral-3">
+        <div aria-hidden className="h-4 w-full overflow-hidden rounded-full bg-neutral-300">
           <div
-            className={cn("h-full rounded-full bg-brand-gradient-h", FILL_TRANSITION)}
+            className={cn("h-full rounded-full bg-brand-gradient-horizontal", FILL_TRANSITION)}
             style={{ width: `${clamped}%` }}
           />
         </div>

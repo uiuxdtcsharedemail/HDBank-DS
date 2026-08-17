@@ -1,0 +1,13 @@
+{
+  "$description": "Elevation tokens of Đi HDBank DS, named Shadow 1 through Shadow 5 to match Figma",
+  "shadow": {
+    "shadow-1": "0 1px 4px 0 rgb(0 0 0 / 0.2)",
+    "shadow-2": "0 2px 6px 2px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.2)",
+    "shadow-3": "0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15)",
+    "shadow-4": "0 2px 3px 0 rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15)",
+    "shadow-5": "0 2px 4px 0 rgb(0 0 0 / 0.15), 0 2px 16px 6px rgb(0 0 0 / 0.15)"
+  },
+  "text-shadow": {
+    "text-shadow-on-image": "0 1px 8px rgb(0 0 0 / 0.6), 0 1px 4px rgb(0 0 0 / 0.2)"
+  }
+}

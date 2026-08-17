@@ -24,8 +24,8 @@ function InfoTrigger({
       aria-label={label}
       className={
         "flex size-20 shrink-0 items-center justify-center rounded-full " +
-        "bg-neutral-3 text-caption1 font-semibold text-neutral-7 outline-none " +
-        "focus-visible:bg-neutral-4"
+        "bg-neutral-300 text-caption1 font-semibold text-neutral-700 outline-none " +
+        "focus-visible:bg-neutral-400"
       }
       {...props}
     >
@@ -39,10 +39,8 @@ export default function TooltipDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">
-        Tooltip — Figma models one look, no variant axis
-      </h1>
-      <p className="max-w-[600px] text-caption1 text-neutral-6">
+      <h1 className="text-title2 font-semibold">Tooltip</h1>
+      <p className="max-w-[600px] text-caption1 text-neutral-600">
         The Figma page holds a single COMPONENT (no Type/Size/State axes).
         There is no arrow/pointer graphic anywhere on the page, and only one
         documented position: &quot;right below the info icon&quot;.
@@ -51,10 +49,10 @@ export default function TooltipDevPage() {
       </p>
 
       <section className="flex flex-col gap-16">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           side — hover or focus the trigger
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-64 rounded-12 bg-neutral-1 p-64">
+        <div className="flex flex-wrap items-center justify-center gap-64 rounded-12 bg-neutral-100 p-64">
           {SIDES.map((side) => (
             <Tooltip key={side} side={side} content={`Tooltip on the ${side}`}>
               <InfoTrigger label={`Info, ${side} tooltip`} />
@@ -64,11 +62,11 @@ export default function TooltipDevPage() {
       </section>
 
       <section className="flex flex-col gap-16">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Real Figma copy — long text wraps at maxWidth 358
         </h2>
-        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-1 p-24">
-          <span className="text-body text-brand-black">Sổ tiết kiệm</span>
+        <div className="flex flex-wrap items-center gap-12 rounded-12 bg-neutral-100 p-24">
+          <span className="text-body text-brand-solid-black">Sổ tiết kiệm</span>
           <Tooltip content="Lưu ý: Sổ tiết kiệm đến ngày đáo hạn sẽ được tự động tất toán để thu hồi nợ vay">
             <InfoTrigger label="Thông tin sổ tiết kiệm" />
           </Tooltip>
@@ -76,10 +74,10 @@ export default function TooltipDevPage() {
       </section>
 
       <section className="flex flex-col gap-16">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           icon — Figma always shows it; `false` is this port&apos;s own option
         </h2>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-24">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-24">
           <Tooltip content="This is a tooltip! With the default Info icon.">
             <InfoTrigger label="With icon" />
           </Tooltip>
@@ -90,10 +88,10 @@ export default function TooltipDevPage() {
       </section>
 
       <section className="flex flex-col gap-16">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Trigger can be any focusable element
         </h2>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-24">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-24">
           <Tooltip content="Works on a Button trigger too.">
             <Button size="small" variant="secondary">
               Hover me
@@ -103,10 +101,10 @@ export default function TooltipDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Controlled
         </h2>
-        <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-1 p-24">
+        <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-100 p-24">
           <Tooltip
             content="Controlled open state."
             open={controlledOpen}
@@ -121,14 +119,14 @@ export default function TooltipDevPage() {
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Keyboard — Tab to focus, Escape to dismiss
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Tab to the trigger below to open via focus; press Escape to close
           and return focus to the trigger.
         </p>
-        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-1 p-24">
+        <div className="flex flex-wrap items-center gap-24 rounded-12 bg-neutral-100 p-24">
           <Tooltip content="Focus-visible tooltip.">
             <InfoTrigger label="Focus me" />
           </Tooltip>

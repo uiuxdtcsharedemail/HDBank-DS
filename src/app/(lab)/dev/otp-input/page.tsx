@@ -21,27 +21,27 @@ export default function OtpInputDevPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[900px] flex-col gap-40 px-24 py-40">
-      <h1 className="text-title2 font-semibold">OTP &amp; PIN Input — states × sizes</h1>
+      <h1 className="text-title2 font-semibold">OTP &amp; PIN Input</h1>
 
       {SIZES.map((size) => (
         <section key={size} className="flex flex-col gap-16">
-          <h2 className="text-subheadline font-semibold text-neutral-7">{size}</h2>
+          <h2 className="text-subheadline font-semibold text-neutral-700">{size}</h2>
 
-          <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-24">
+          <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-24">
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">OTP — default (empty)</p>
+              <p className="text-caption1 text-neutral-600">OTP — default (empty)</p>
               <OtpInput length={6} size={size} value={otpDefault} onChange={setOtpDefault} />
             </div>
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">OTP — typing (partial)</p>
+              <p className="text-caption1 text-neutral-600">OTP — typing (partial)</p>
               <OtpInput length={6} size={size} value={otpTyping} onChange={setOtpTyping} />
             </div>
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">OTP — filled (complete, blurred)</p>
+              <p className="text-caption1 text-neutral-600">OTP — filled (complete, blurred)</p>
               <OtpInput length={6} size={size} value={otpFilled} onChange={setOtpFilled} />
             </div>
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">OTP — error</p>
+              <p className="text-caption1 text-neutral-600">OTP — error</p>
               <OtpInput
                 length={6}
                 size={size}
@@ -53,17 +53,17 @@ export default function OtpInputDevPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-24">
+          <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-24">
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">PIN — default (empty)</p>
+              <p className="text-caption1 text-neutral-600">PIN — default (empty)</p>
               <PinInput length={6} size={size} value={pinDefault} onChange={setPinDefault} />
             </div>
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">PIN — typing (partial)</p>
+              <p className="text-caption1 text-neutral-600">PIN — typing (partial)</p>
               <PinInput length={6} size={size} value={pinTyping} onChange={setPinTyping} />
             </div>
             <div className="flex flex-col gap-8">
-              <p className="text-caption1 text-neutral-6">PIN — filled (complete, blurred)</p>
+              <p className="text-caption1 text-neutral-600">PIN — filled (complete, blurred)</p>
               <PinInput length={6} size={size} value={pinFilled} onChange={setPinFilled} />
             </div>
           </div>
@@ -71,21 +71,21 @@ export default function OtpInputDevPage() {
       ))}
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">Disabled (not in Figma — see file doc comment)</h2>
-        <div className="flex flex-col gap-24 rounded-12 bg-neutral-1 p-24">
+        <h2 className="text-subheadline font-semibold text-neutral-700">Disabled (not in Figma — see file doc comment)</h2>
+        <div className="flex flex-col gap-24 rounded-12 bg-neutral-100 p-24">
           <OtpInput length={6} value="123" onChange={() => {}} disabled />
           <PinInput length={6} value="123" onChange={() => {}} disabled />
         </div>
       </section>
 
       <section className="flex flex-col gap-12">
-        <h2 className="text-subheadline font-semibold text-neutral-7">
+        <h2 className="text-subheadline font-semibold text-neutral-700">
           Live &amp; interactive — type, backspace, paste a 6-digit code
         </h2>
-        <p className="text-caption1 text-neutral-6">
+        <p className="text-caption1 text-neutral-600">
           Current value: <span className="font-semibold">{live || "(empty)"}</span>
         </p>
-        <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-1 p-24">
+        <div className="flex flex-wrap items-center gap-16 rounded-12 bg-neutral-100 p-24">
           {liveMask ? (
             <PinInput
               length={6}
@@ -110,21 +110,21 @@ export default function OtpInputDevPage() {
           <button
             type="button"
             onClick={() => setLiveMask((m) => !m)}
-            className="rounded-8 border border-neutral-3 px-16 py-8 text-caption1"
+            className="rounded-8 border border-neutral-300 px-16 py-8 text-caption1"
           >
             Toggle mask ({liveMask ? "PIN" : "OTP"})
           </button>
           <button
             type="button"
             onClick={() => setLiveError((v) => !v)}
-            className="rounded-8 border border-neutral-3 px-16 py-8 text-caption1"
+            className="rounded-8 border border-neutral-300 px-16 py-8 text-caption1"
           >
             Toggle error ({liveError ? "on" : "off"})
           </button>
           <button
             type="button"
             onClick={() => setLive("")}
-            className="rounded-8 border border-neutral-3 px-16 py-8 text-caption1"
+            className="rounded-8 border border-neutral-300 px-16 py-8 text-caption1"
           >
             Clear
           </button>
